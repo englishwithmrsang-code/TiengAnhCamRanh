@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2 Listening Practice Test #24 — Mr. Sang English</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #6366f1;
+      --accent-soft: #eef2ff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 28px);
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Part Card */
+    .part-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--primary-dark);
+      letter-spacing: 0.03em;
+    }
+    .part-range {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .instructions {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+    .instructions p { margin: 2px 0; }
+
+    /* Custom Audio Player */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+    .audio-bar.active-audio {
+      border-color: var(--primary);
+      background: #f5f9ff;
+    }
+    .audio-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .audio-btn:hover { background: var(--primary-dark); }
+    .audio-btn:active { transform: scale(0.95); }
+    .skip-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .skip-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+    .audio-progress-wrap {
+      flex: 1;
+      min-width: 150px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-range {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .audio-time {
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 82px;
+      text-align: right;
+    }
+    .speed-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Part 1 Questions */
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .q-block.is-correct { border-color: var(--success-border); background: var(--success-bg); }
+    .q-block.is-wrong { border-color: var(--danger-border); background: var(--danger-bg); }
+    .q-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .pic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .pic-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .pic-option:hover { border-color: #93c5fd; background: #f8fbff; }
+    .pic-option.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+    .pic-option.correct-choice { border-color: var(--success) !important; background: var(--success-bg) !important; }
+    .pic-option.wrong-choice { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+    .pic-option input { display: none; }
+    .pic-letter {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pic-option.selected .pic-letter { background: var(--primary); color: #fff; }
+    .pic-option.correct-choice .pic-letter { background: var(--success); color: #fff; }
+    .pic-option.wrong-choice .pic-letter { background: var(--danger); color: #fff; }
+    .pic-svg { width: 92px; height: 70px; display: flex; align-items: center; justify-content: center; }
+    .pic-caption { font-size: 13px; font-weight: 600; color: #334155; }
+
+    /* Part 2 Matching */
+    .activities-pool {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .pool-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .activity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .activity-chip:hover:not(.is-example) { border-color: var(--primary); background: var(--primary-soft); }
+    .activity-chip.active-chip { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .activity-chip.is-example { background: #e2e8f0; color: #475569; cursor: default; border-style: dashed; }
+    .activity-chip.used-chip { opacity: 0.55; }
+    .chip-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .activity-chip.active-chip .chip-letter { background: #fff; color: var(--primary-dark); }
+    .activity-chip.is-example .chip-letter { background: #94a3b8; color: #fff; }
+
+    .match-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .match-row.active-slot { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+    .match-row.example-row { background: #f8fafc; cursor: default; }
+    .match-row.is-correct { border-color: var(--success); background: var(--success-bg); }
+    .match-row.is-wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .person-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .slot-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 132px;
+      justify-content: flex-end;
+    }
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .slot-placeholder {
+      font-size: 13px;
+      color: #94a3b8;
+      border: 1.5px dashed #cbd5e1;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .clear-slot {
+      border: none;
+      background: rgba(15,23,42,0.08);
+      color: #334155;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-slot:hover { background: var(--danger); color: #fff; }
+    .match-hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+    /* Part 3 MCQ */
+    .example-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      font-size: 14.5px;
+    }
+    .mcq-option:hover { border-color: #93c5fd; background: #f8fbff; }
+    .mcq-option input { display: none; }
+    .mcq-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mcq-option.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-option.selected .mcq-letter { background: var(--primary); color: #fff; }
+    .mcq-option.correct-choice { border-color: var(--success) !important; background: var(--success-bg) !important; }
+    .mcq-option.correct-choice .mcq-letter { background: var(--success) !important; color: #fff !important; }
+    .mcq-option.wrong-choice { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+    .mcq-option.wrong-choice .mcq-letter { background: var(--danger) !important; color: #fff !important; }
+
+    /* Part 4 & 5 Form Notes */
+    .note-sheet {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .note-sheet-title {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #0f172a;
+      text-align: center;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .note-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .note-row:last-child { border-bottom: none; }
+    .note-label {
+      padding: 13px 16px;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: #334155;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+    .note-value {
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+    .gap-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      width: 190px;
+      outline: none;
+      transition: all 0.15s;
+    }
+    .gap-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.14); }
+    .gap-input.is-correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .gap-input.is-wrong { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+    .inline-feedback {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .inline-feedback.ok { color: var(--success); }
+    .inline-feedback.err { color: var(--danger); }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid #cbd5e1; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); border: 1.5px solid #c7d2fe; }
+    .btn-soft:hover { background: #e0e7ff; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+    .part-score-pill {
+      margin-left: auto;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: none;
+    }
+    .part-score-pill.show { display: inline-flex; align-items: center; gap: 6px; }
+    .part-score-pill.good { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .part-score-pill.mid { background: var(--warning-bg); color: var(--warning); border: 1px solid #fde68a; }
+    .part-score-pill.low { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    /* Explanations Panel */
+    .collapsible-panel {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 18px;
+    }
+    .collapsible-panel.open { display: block; }
+    .exp-item {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-ans {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      font-size: 13px;
+    }
+
+    /* Audioscript & Practice Dictation */
+    .script-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .script-title-wrap h3 {
+      margin: 0;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-new {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .script-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mode-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-tab.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .dictation-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .dictation-progress {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .shortcut-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .kbd {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .script-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      line-height: 2;
+      color: #1e293b;
+    }
+    .script-line { margin-bottom: 6px; }
+    .script-q-heading {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 14px 0 4px;
+      font-size: 14px;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 2px;
+    }
+    .script-q-heading:first-child { margin-top: 0; }
+    .speaker { font-weight: 800; color: #0f172a; }
+    .ev-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 0 6px;
+      border-radius: 999px;
+      line-height: 1.6;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .full-kw {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .dict-input {
+      display: inline-block;
+      border: none;
+      border-bottom: 2px solid #94a3b8;
+      background: #f8fafc;
+      border-radius: 5px 5px 0 0;
+      padding: 1px 6px;
+      margin: 0 2px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+      outline: none;
+      transition: all 0.15s;
+    }
+    .dict-input:focus {
+      border-bottom-color: var(--primary);
+      background: #eff6ff;
+    }
+    .dict-input.dict-correct {
+      border-bottom-color: var(--success);
+      background: var(--success-bg);
+      color: #15803d;
+    }
+    .dict-input.dict-wrong {
+      border-bottom-color: var(--danger);
+      background: var(--danger-bg);
+      color: #b91c1c;
+    }
+
+    /* Corner Progress Widget */
+    .corner-tracker {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.14);
+      font-size: 12.5px;
+      min-width: 195px;
+    }
+    .tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .tracker-score {
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tracker-nav {
+      display: flex;
+      gap: 5px;
+    }
+    .tracker-pill {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 4px 0;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: #475569;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .tracker-pill:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .tracker-pill.done { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+
+    @media (max-width: 680px) {
+      .part-card { padding: 16px; }
+      .pic-grid { grid-template-columns: 1fr; }
+      .note-row { grid-template-columns: 1fr; }
+      .note-label { border-right: none; border-bottom: 1px solid var(--border); padding: 9px 14px; }
+      .gap-input { width: 150px; }
+      .corner-tracker { left: 12px; right: 12px; bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <div class="brand-tag">Mr. Sang English · A2 Listening</div>
+    <h1>Practice Listening Test for A2 — Test #24</h1>
+    <p>Complete Parts 1–5, click <strong>Check my answers</strong> for instant scoring, review <strong>Answers &amp; Explanations</strong>, and sharpen your ears with <strong>Practice Dictation</strong>.</p>
+  </header>
+
+  <main id="test-root"></main>
+</div>
+
+<!-- Corner Progress Tracker -->
+<aside class="corner-tracker" aria-label="Progress Tracker">
+  <div class="tracker-top">
+    <span>Test #24 Score</span>
+    <span class="tracker-score" id="total-score-badge">0 / 25</span>
+  </div>
+  <div class="tracker-nav">
+    <a href="#part-1" class="tracker-pill" id="nav-p1">P1</a>
+    <a href="#part-2" class="tracker-pill" id="nav-p2">P2</a>
+    <a href="#part-3" class="tracker-pill" id="nav-p3">P3</a>
+    <a href="#part-4" class="tracker-pill" id="nav-p4">P4</a>
+    <a href="#part-5" class="tracker-pill" id="nav-p5">P5</a>
+  </div>
+</aside>
+
+<script>
+const TEST_DATA = [
+  {
+    id: 1,
+    title: "LISTENING PART 1",
+    range: "Questions 1–5",
+    type: "picture_mcq",
+    audioSrc: "./24.1.mp3",
+    instructions: [
+      "You will hear five short conversations. You will hear each conversation twice.",
+      "There is one question for each conversation. Choose the right answer A, B, or C."
+    ],
+    questions: [
+      {
+        num: 1,
+        text: "What is the man going to take to the repair shop?",
+        answer: "A",
+        explanation: 'Pete says he is going to the repair shop because "my CD player is broken." He took his television there before, and he is buying a desk lamp in town, so today he is taking his CD player.',
+        options: [
+          {
+            key: "A",
+            label: "CD player",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><rect x="14" y="22" width="82" height="38" rx="8" fill="#dbeafe"/><path d="M32 22 C32 10 78 10 78 22" fill="none" stroke-width="2.5"/><circle cx="30" cy="41" r="11" fill="#93c5fd"/><circle cx="30" cy="41" r="4" fill="#fff"/><circle cx="80" cy="41" r="11" fill="#93c5fd"/><circle cx="80" cy="41" r="4" fill="#fff"/><rect x="46" y="31" width="18" height="10" rx="2" fill="#0f172a"/><text x="55" y="39" text-anchor="middle" font-size="7" font-weight="800" fill="#38bdf8" stroke="none">CD</text><circle cx="50" cy="50" r="2.2" fill="#3b82f6" stroke="none"/><circle cx="55" cy="50" r="2.2" fill="#3b82f6" stroke="none"/><circle cx="60" cy="50" r="2.2" fill="#3b82f6" stroke="none"/></g></svg>`
+          },
+          {
+            key: "B",
+            label: "Television",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><line x1="42" y1="20" x2="32" y2="9"/><line x1="68" y1="20" x2="78" y2="9"/><rect x="18" y="20" width="74" height="44" rx="6" fill="#cbd5e1"/><rect x="25" y="26" width="48" height="32" rx="4" fill="#e0f2fe"/><circle cx="82" cy="34" r="3.5" fill="#64748b"/><circle cx="82" cy="46" r="3.5" fill="#64748b"/><line x1="34" y1="64" x2="30" y2="69"/><line x1="76" y1="64" x2="80" y2="69"/></g></svg>`
+          },
+          {
+            key: "C",
+            label: "Desk lamp",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><path d="M34 62 H76 L72 56 H38 Z" fill="#94a3b8"/><path d="M55 56 L42 36 L60 20" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="36" r="3.5" fill="#fff"/><path d="M54 14 L76 26 L68 34 L50 22 Z" fill="#fde047"/><circle cx="68" cy="31" r="4" fill="#fef9c3"/></g></svg>`
+          }
+        ]
+      },
+      {
+        num: 2,
+        text: "How will Nancy and Joe get to the sports centre?",
+        answer: "B",
+        explanation: 'Nancy suggests they walk and says "the walk will be good for us." Joe agrees with her ("I suppose you\'re right"), so they choose to walk instead of taking a car or a bus.',
+        options: [
+          {
+            key: "A",
+            label: "By car",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><path d="M18 46 L26 26 H78 L90 46 Z" fill="#bfdbfe"/><rect x="12" y="42" width="86" height="16" rx="5" fill="#60a5fa"/><path d="M30 40 L35 30 H52 V40 Z" fill="#eff6ff"/><path d="M56 40 V30 H73 L79 40 Z" fill="#eff6ff"/><circle cx="30" cy="58" r="8" fill="#334155"/><circle cx="30" cy="58" r="3.5" fill="#e2e8f0"/><circle cx="80" cy="58" r="8" fill="#334155"/><circle cx="80" cy="58" r="3.5" fill="#e2e8f0"/></g></svg>`
+          },
+          {
+            key: "B",
+            label: "On foot (walk)",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="18" r="6" fill="#fde68a"/><path d="M42 24 L40 42 L31 60"/><path d="M40 42 L50 60"/><path d="M42 29 L32 39"/><path d="M42 29 L52 38"/><circle cx="70" cy="20" r="6" fill="#fbcfe8"/><path d="M70 26 L68 43 L60 60"/><path d="M68 43 L78 60"/><path d="M70 31 L61 40"/><path d="M70 31 L79 39"/><line x1="18" y1="64" x2="92" y2="64" stroke="#94a3b8" stroke-dasharray="4 4"/></g></svg>`
+          },
+          {
+            key: "C",
+            label: "By bus",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><rect x="14" y="18" width="82" height="38" rx="6" fill="#fde047"/><rect x="20" y="24" width="16" height="14" rx="2" fill="#e0f2fe"/><rect x="40" y="24" width="16" height="14" rx="2" fill="#e0f2fe"/><rect x="60" y="24" width="16" height="14" rx="2" fill="#e0f2fe"/><rect x="80" y="24" width="10" height="24" rx="2" fill="#bae6fd"/><circle cx="30" cy="58" r="7" fill="#334155"/><circle cx="30" cy="58" r="3" fill="#e2e8f0"/><circle cx="76" cy="58" r="7" fill="#334155"/><circle cx="76" cy="58" r="3" fill="#e2e8f0"/></g></svg>`
+          }
+        ]
+      },
+      {
+        num: 3,
+        text: "How much is the prize for the competition?",
+        answer: "B",
+        explanation: 'The girl asks how much he can win, and Marco answers "Two hundred pounds." He needs £300 for his holiday and already has £100, so the prize is £200.',
+        options: [
+          {
+            key: "A",
+            label: "£100",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><rect x="16" y="18" width="78" height="40" rx="8" fill="#dcfce7" stroke="#16a34a"/><rect x="22" y="24" width="66" height="28" rx="4" fill="#fff" stroke="#86efac"/><text x="55" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#15803d" stroke="none">£100</text></g></svg>`
+          },
+          {
+            key: "B",
+            label: "£200",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><rect x="16" y="18" width="78" height="40" rx="8" fill="#dbeafe" stroke="#2563eb"/><rect x="22" y="24" width="66" height="28" rx="4" fill="#fff" stroke="#93c5fd"/><text x="55" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8" stroke="none">£200</text></g></svg>`
+          },
+          {
+            key: "C",
+            label: "£300",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linejoin="round"><rect x="16" y="18" width="78" height="40" rx="8" fill="#fef3c7" stroke="#d97706"/><rect x="22" y="24" width="66" height="28" rx="4" fill="#fff" stroke="#fcd34d"/><text x="55" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#b45309" stroke="none">£300</text></g></svg>`
+          }
+        ]
+      },
+      {
+        num: 4,
+        text: "What will the weather be like tomorrow lunchtime?",
+        answer: "C",
+        explanation: 'The woman reads the forecast and says the fog will go by the middle of the morning, but "the wind will get stronger through the day." This means it will be windy at lunchtime.',
+        options: [
+          {
+            key: "A",
+            label: "Rainy",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 42 H78 C85 42 89 37 89 31 C89 25 84 21 78 21 C76 13 68 9 60 11 C54 12 50 16 49 20 C42 19 36 24 36 30 C29 31 26 42 32 42 Z" fill="#cbd5e1"/><line x1="40" y1="49" x2="36" y2="60" stroke="#3b82f6" stroke-width="2.5"/><line x1="55" y1="49" x2="51" y2="60" stroke="#3b82f6" stroke-width="2.5"/><line x1="70" y1="49" x2="66" y2="60" stroke="#3b82f6" stroke-width="2.5"/></g></svg>`
+          },
+          {
+            key: "B",
+            label: "Foggy",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g stroke="#64748b" stroke-width="3" stroke-linecap="round"><path d="M32 34 H78 C84 34 88 30 88 25 C88 20 83 16 78 16 C75 10 67 8 60 10 C55 11 51 14 50 18 C43 17 37 21 37 26 C31 27 28 34 32 34 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="22" y1="44" x2="88" y2="44"/><line x1="28" y1="53" x2="82" y2="53"/><line x1="22" y1="62" x2="76" y2="62"/></g></svg>`
+          },
+          {
+            key: "C",
+            label: "Windy",
+            svg: `<svg viewBox="0 0 110 74" width="90" height="62"><g fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round"><path d="M18 28 H68 C75 28 79 23 79 18 C79 13 74 10 69 12"/><path d="M14 40 H84 C91 40 95 35 95 30 C95 25 90 22 85 24"/><path d="M22 52 H66 C73 52 76 57 76 61 C76 65 71 67 67 65"/><path d="M84 52 C88 46 95 47 93 53 C91 58 85 57 84 52 Z" fill="#86efac" stroke="#16a34a" stroke-width="1.8"/></g></svg>`
+          }
+        ]
+      },
+      {
+        num: 5,
+        text: "What time will they leave home?",
+        answer: "B",
+        explanation: 'Paul tells the woman to be ready at ten to eight and says "we should leave then." Ten to eight is 7:50 (it is 7:30 now, and the table is booked for 8:15).',
+        options: [
+          {
+            key: "A",
+            label: "7:30",
+            svg: `<svg viewBox="0 0 90 74" width="80" height="64"><g stroke="#334155" stroke-width="2.2" stroke-linecap="round"><circle cx="45" cy="37" r="26" fill="#fff"/><circle cx="45" cy="37" r="2.5" fill="#334155"/><line x1="45" y1="37" x2="45" y2="56" stroke="#2563eb"/><line x1="45" y1="37" x2="36" y2="46" stroke="#0f172a" stroke-width="3"/><text x="45" y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b" stroke="none">12</text><text x="45" y="61" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b" stroke="none">6</text></g></svg>`
+          },
+          {
+            key: "B",
+            label: "7:50",
+            svg: `<svg viewBox="0 0 90 74" width="80" height="64"><g stroke="#334155" stroke-width="2.2" stroke-linecap="round"><circle cx="45" cy="37" r="26" fill="#fff"/><circle cx="45" cy="37" r="2.5" fill="#334155"/><line x1="45" y1="37" x2="29" y2="28" stroke="#2563eb"/><line x1="45" y1="37" x2="34" y2="44" stroke="#0f172a" stroke-width="3"/><text x="45" y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b" stroke="none">12</text><text x="25" y="29" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b" stroke="none">10</text></g></svg>`
+          },
+          {
+            key: "C",
+            label: "8:15",
+            svg: `<svg viewBox="0 0 90 74" width="80" height="64"><g stroke="#334155" stroke-width="2.2" stroke-linecap="round"><circle cx="45" cy="37" r="26" fill="#fff"/><circle cx="45" cy="37" r="2.5" fill="#334155"/><line x1="45" y1="37" x2="64" y2="37" stroke="#2563eb"/><line x1="45" y1="37" x2="33" y2="42" stroke="#0f172a" stroke-width="3"/><text x="45" y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b" stroke="none">12</text><text x="67" y="40" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b" stroke="none">3</text></g></svg>`
+          }
+        ]
+      }
+    ],
+    script: [
+      { heading: "1. What is the man going to take to the repair shop?" },
+      { speaker: "Woman", text: "What are you {{doing}} today, Pete?" },
+      { speaker: "Pete", text: "I'm going into town to get a {{better}} {{lamp}} for my {{desk}}. Then I'm going to the {{repair}} shop – my CD {{player}} is {{broken}}.", ev: "1" },
+      { speaker: "Woman", text: "Do you think they'll be able to make it {{work}}?" },
+      { speaker: "Pete", text: "Yes. I took my old {{television}} there. It's as good as {{new}} now!" },
+
+      { heading: "2. How will Nancy and Joe get to the sports centre?" },
+      { speaker: "Joe", text: "Nancy, shall we go to the {{sports}} {{centre}} by car or by {{bus}}?" },
+      { speaker: "Nancy", text: "I think we should {{walk}}, Joe. The {{traffic}} will be bad, and the walk will be {{good}} for us.", ev: "2" },
+      { speaker: "Joe", text: "I {{suppose}} you're right. It's not that {{far}}. Can we get the bus {{back}}?", ev: "2" },
+      { speaker: "Nancy", text: "Let's see how {{tired}} we are when we've {{finished}}." },
+
+      { heading: "3. How much is the prize for the competition?" },
+      { speaker: "Girl", text: "What are you {{writing}}, Marco?" },
+      { speaker: "Marco", text: "It's a {{story}}. I want to win a {{competition}}. I need {{three}} hundred pounds for my {{holiday}}." },
+      { speaker: "Girl", text: "How much can you {{win}}?" },
+      { speaker: "Marco", text: "{{Two}} {{hundred}} pounds. I've already got a hundred pounds, so if I win, I can go.", ev: "3" },
+
+      { heading: "4. What will the weather be like tomorrow lunchtime?" },
+      { speaker: "Man", text: "Have you got the {{newspaper}} there? Can you read me the {{weather}} {{forecast}} for tomorrow? I hope it isn't going to {{rain}} for our {{picnic}} lunch." },
+      { speaker: "Woman", text: "'There will be {{fog}} early in the day but it will go by the {{middle}} of the morning, with {{winds}} from the {{east}}.'" },
+      { speaker: "Man", text: "Great!" },
+      { speaker: "Woman", text: "Yes, but the {{wind}} will get {{stronger}} through the day.", ev: "4" },
+
+      { heading: "5. What time will they leave home?" },
+      { speaker: "Woman", text: "Paul, when do you want to go? It's {{seven}} {{thirty}} already." },
+      { speaker: "Paul", text: "Be {{ready}} at ten to {{eight}} – we should {{leave}} then.", ev: "5" },
+      { speaker: "Woman", text: "You {{booked}} the {{table}} for eight {{fifteen}}, didn't you?" },
+      { speaker: "Paul", text: "Yes, and we mustn't be {{late}}." }
+    ]
+  },
+
+  {
+    id: 2,
+    title: "LISTENING PART 2",
+    range: "Questions 6–10",
+    type: "matching",
+    audioSrc: "./24.2.mp3",
+    instructions: [
+      "Listen to Ben talking to his wife about the clothes in his suitcase.",
+      "Which clothes will he wear each day? Select a letter A–H for each day. You will hear the conversation twice."
+    ],
+    activities: [
+      { key: "A", label: "blue shirt" },
+      { key: "B", label: "coat" },
+      { key: "C", label: "jacket" },
+      { key: "D", label: "jeans", example: true },
+      { key: "E", label: "light trousers" },
+      { key: "F", label: "shorts" },
+      { key: "G", label: "suit" },
+      { key: "H", label: "sweater" }
+    ],
+    exampleRow: { person: "Sunday", key: "D", label: "jeans" },
+    questions: [
+      {
+        num: 6,
+        person: "Monday",
+        answer: "G",
+        explanation: 'G suit. Ben says that on Monday he is going to meet the company boss, so "I\'ll need my suit then."'
+      },
+      {
+        num: 7,
+        person: "Tuesday",
+        answer: "E",
+        explanation: 'E light trousers. Ben says he is visiting a factory on Tuesday and has packed his grey trousers, adding "They\'re light and I won\'t need a jacket."'
+      },
+      {
+        num: 8,
+        person: "Wednesday",
+        answer: "B",
+        explanation: 'B coat. Ben says that on Wednesday he will be in the mountains. A jacket won\'t be warm enough, so he says "I\'ve got my coat for that day."'
+      },
+      {
+        num: 9,
+        person: "Thursday",
+        answer: "F",
+        explanation: 'F shorts. Ben says on Thursday he will be by the sea, so "I\'m taking my swimming shorts."'
+      },
+      {
+        num: 10,
+        person: "Friday",
+        answer: "A",
+        explanation: 'A blue shirt. For Friday, Ben says he is having lunch with some colleagues and tells his wife "I\'ll wear that blue shirt you gave me."'
+      }
+    ],
+    script: [
+      { speaker: "Ben's wife", text: "You've {{packed}} so many {{clothes}}, Ben!" },
+      { speaker: "Ben", text: "Well, it is a {{business}} {{trip}} – and the {{weather}} will be different everywhere I go." },
+      { speaker: "Ben's wife", text: "I suppose on Sunday you'll {{travel}} in your {{jeans}}." },
+      { speaker: "Ben", text: "Yes. Then on Monday I'm going to meet the {{company}} {{boss}}, so I'll need my {{suit}} then. I can't wear jeans.", ev: "6" },
+      { speaker: "Ben's wife", text: "What's {{happening}} on Tuesday?" },
+      { speaker: "Ben", text: "I'm visiting a {{factory}} in the {{south}}, so I've packed these {{grey}} {{trousers}}. They're {{light}} and I won't need a {{jacket}} – it'll be {{thirty}}-{{five}} {{degrees}}!", ev: "7" },
+      { speaker: "Ben's wife", text: "Oh! Then you're in the {{mountains}} on Wednesday." },
+      { speaker: "Ben", text: "Yes. A jacket won't be {{warm}} enough. I've got my {{coat}} for that day.", ev: "8" },
+      { speaker: "Ben's wife", text: "Are you taking a {{sweater}} as well?" },
+      { speaker: "Ben", text: "There isn't {{room}} in the {{suitcase}}. On Thursday I'll be by the {{sea}}, so I'm taking my {{swimming}} {{shorts}}.", ev: "9" },
+      { speaker: "Ben's wife", text: "And what about Friday?" },
+      { speaker: "Ben", text: "I'm having {{lunch}} with some {{colleagues}}. I'll wear that {{blue}} {{shirt}} you gave me. Look, here it is, under the suit.", ev: "10" },
+      { speaker: "Ben's wife", text: "Oh good." }
+    ]
+  },
+
+  {
+    id: 3,
+    title: "LISTENING PART 3",
+    range: "Questions 11–15",
+    type: "mcq",
+    audioSrc: "./24.3.mp3",
+    instructions: [
+      "Listen to Duncan talking to a friend about a tennis course.",
+      "For questions 11–15, choose A, B, or C. You will hear the conversation twice."
+    ],
+    example: {
+      q: "0. How long was the tennis course?",
+      a: "five days ✓"
+    },
+    questions: [
+      {
+        num: 11,
+        text: "Duncan stayed in a hotel",
+        answer: "C",
+        explanation: 'Duncan says "We were high up in the mountains." They looked down on the lake and across to the town, but the hotel itself was in the mountains.',
+        options: [
+          { key: "A", label: "in a town." },
+          { key: "B", label: "near the sea." },
+          { key: "C", label: "in the mountains." }
+        ]
+      },
+      {
+        num: 12,
+        text: "Duncan's teacher comes from",
+        answer: "C",
+        explanation: 'Duncan says his teacher has worked in England for ages, "but he was born in Canada, so he speaks French and English."',
+        options: [
+          { key: "A", label: "England." },
+          { key: "B", label: "France." },
+          { key: "C", label: "Canada." }
+        ]
+      },
+      {
+        num: 13,
+        text: "How much did Duncan pay for the course?",
+        answer: "B",
+        explanation: 'The full price in the summer is £265 (£185 in autumn), but Duncan says "it only cost me two hundred and five pounds because I\'m a student."',
+        options: [
+          { key: "A", label: "£185" },
+          { key: "B", label: "£205" },
+          { key: "C", label: "£265" }
+        ]
+      },
+      {
+        num: 14,
+        text: "Before the course, Duncan bought himself some tennis",
+        answer: "A",
+        explanation: 'Duncan already had tennis clothes and the hotel had racquets and balls. He says "I got some new shoes" because his old ones were too small.',
+        options: [
+          { key: "A", label: "shoes." },
+          { key: "B", label: "clothes." },
+          { key: "C", label: "balls." }
+        ]
+      },
+      {
+        num: 15,
+        text: "On the last evening, there was",
+        answer: "A",
+        explanation: 'Duncan says "on the last night we danced and sang songs in the hotel garden." Dancing and singing means they had a party.',
+        options: [
+          { key: "A", label: "a party." },
+          { key: "B", label: "a film show." },
+          { key: "C", label: "a tennis match." }
+        ]
+      }
+    ],
+    script: [
+      { speaker: "Girl", text: "Hi Duncan. How was your {{tennis}} {{course}} at the {{weekend}}?" },
+      { speaker: "Duncan", text: "Well, I was {{actually}} there for {{five}} days, not two." },
+      { speaker: "Girl", text: "Oh! Was the {{hotel}} nice?" },
+      { speaker: "Duncan", text: "{{Beautiful}}! We were {{high}} up in the {{mountains}}. We looked down on the {{lake}}, where we {{swam}} every morning, and across to the {{town}} on the other side.", ev: "11" },
+      { speaker: "Girl", text: "Was the {{teacher}} good?" },
+      { speaker: "Duncan", text: "{{Excellent}}. He's worked here in {{England}} for ages but he was {{born}} in {{Canada}}, so he speaks {{French}} and English.", ev: "12" },
+      { speaker: "Girl", text: "I'd like to do the course. Was it very {{expensive}}?" },
+      { speaker: "Duncan", text: "Um, the {{full}} price in the {{summer}} is two hundred and {{sixty}}-{{five}} pounds, but it only {{cost}} me two hundred and {{five}} pounds because I'm a {{student}}. In the {{autumn}} it's less – a hundred and {{eighty}}-five pounds.", ev: "13" },
+      { speaker: "Girl", text: "Hmm. Did you have to buy anything {{special}}?" },
+      { speaker: "Duncan", text: "I already had tennis {{clothes}}, and the hotel had {{racquets}} and {{balls}}, but I got some new {{shoes}} because my old tennis ones were too {{small}}.", ev: "14" },
+      { speaker: "Girl", text: "What did you do in the {{evenings}}?" },
+      { speaker: "Duncan", text: "Sometimes we watched {{videos}} of tennis {{matches}}, but on the last {{night}} we {{danced}} and {{sang}} {{songs}} in the hotel {{garden}}. That was great!", ev: "15" }
+    ]
+  },
+
+  {
+    id: 4,
+    title: "LISTENING PART 4",
+    range: "Questions 16–20",
+    type: "note_fill",
+    audioSrc: "./24.4.mp3",
+    instructions: [
+      "You will hear a woman phoning for information about a boat trip.",
+      "Listen and complete questions 16–20. You will hear the conversation twice."
+    ],
+    sheetTitle: "Boat trip on the River Dee",
+    rows: [
+      { label: "Days of boat trip:", staticText: "Friday and Sunday" },
+      {
+        num: 16,
+        label: "Get on boat at the:",
+        prefix: "",
+        suffix: "",
+        displayAnswer: "bridge",
+        accepted: ["bridge", "the bridge"],
+        explanation: 'bridge. The woman asks where the boat leaves from, and the man answers "You\'ll find it next to the bridge."'
+      },
+      {
+        num: 17,
+        label: "Time boat leaves:",
+        prefix: "",
+        suffix: "pm",
+        displayAnswer: "12.15",
+        accepted: ["12.15", "12:15", "twelve fifteen", "a quarter past twelve", "quarter past twelve"],
+        explanation: '12.15. The man talks about the boat trip and says "It starts at twelve fifteen."'
+      },
+      {
+        num: 18,
+        label: "Boat goes to:",
+        prefix: "",
+        suffix: "",
+        displayAnswer: "Aldford",
+        accepted: ["aldford"],
+        explanation: 'Aldford. The man tells her the boat goes "All the way to Aldford" and spells the name: "That\'s A-L-D-F-O-R-D."'
+      },
+      {
+        num: 19,
+        label: "On boat, you can buy:",
+        prefix: "drinks and",
+        suffix: "",
+        displayAnswer: "ice cream",
+        accepted: ["ice cream", "ice-cream", "ice creams", "ice-creams"],
+        explanation: 'ice cream. The woman asks about food, and the man says "They only sell ice cream and cold drinks."'
+      },
+      {
+        num: 20,
+        label: "Cost of adult ticket:",
+        prefix: "£",
+        suffix: "",
+        displayAnswer: "3.95",
+        accepted: [
+          "3.95",
+          "three pounds and ninety-five pence",
+          "three pounds ninety-five pence",
+          "three pounds and ninety-five p",
+          "three pounds ninety-five p",
+          "three pounds and ninety-five",
+          "three pounds ninety-five",
+          "three ninety-five",
+          "three pounds and ninety five pence",
+          "three pounds ninety five pence",
+          "three pounds and ninety five p",
+          "three pounds ninety five p",
+          "three pounds and ninety five",
+          "three pounds ninety five",
+          "three ninety five"
+        ],
+        explanation: '3.95. The man says "They\'re three pounds ninety-five for adults and two pounds seventy-five for children."'
+      }
+    ],
+    script: [
+      { speaker: "Man", text: "Hello. {{Tourist}} {{Information}}." },
+      { speaker: "Woman", text: "Hello, I'm {{phoning}} about the {{boat}} {{trips}} on the River Dee. Can you tell me which {{days}} they are?" },
+      { speaker: "Man", text: "Every {{Friday}} and {{Sunday}}." },
+      { speaker: "Woman", text: "And where does the boat {{leave}} from?" },
+      { speaker: "Man", text: "You'll find it next to the {{bridge}}. It's ten minutes' {{walk}} from North Street car {{park}}.", ev: "16" },
+      { speaker: "Woman", text: "Are there {{several}} trips a day?" },
+      { speaker: "Man", text: "Just one. It {{starts}} at {{twelve}} {{fifteen}}. It takes about an {{hour}} and {{forty}}-{{five}} minutes, so you'll be back by two.", ev: "17" },
+      { speaker: "Woman", text: "How {{far}} up the {{river}} will the boat take us?" },
+      { speaker: "Man", text: "All the way to {{Aldford}}. That's A L D F O R D. You get off there and come back through the {{mountains}} on a {{bus}}.", ev: "18" },
+      { speaker: "Woman", text: "It sounds nice. Can I get any {{food}} on the boat?" },
+      { speaker: "Man", text: "Not much. They only {{sell}} {{ice}} {{cream}} and {{cold}} {{drinks}}. But there are lots of {{cafes}} in Aldford.", ev: "19" },
+      { speaker: "Woman", text: "Can we get {{tickets}} on the boat?" },
+      { speaker: "Man", text: "Yes. They're {{three}} pounds {{ninety}}-{{five}} for {{adults}} and two pounds {{seventy}}-five for {{children}}. Come {{early}} and get a good {{seat}}.", ev: "20" },
+      { speaker: "Woman", text: "OK. Thank you for your {{help}}." }
+    ]
+  },
+
+  {
+    id: 5,
+    title: "LISTENING PART 5",
+    range: "Questions 21–25",
+    type: "note_fill",
+    audioSrc: "./24.5.mp3",
+    instructions: [
+      "You will hear a woman giving information on the radio about a theatre school.",
+      "Listen and complete questions 21–25. You will hear the information twice."
+    ],
+    sheetTitle: "Children's theatre school",
+    rows: [
+      { label: "Name of school:", staticText: "Silver Star" },
+      {
+        num: 21,
+        label: "Cost for children over 14:",
+        prefix: "£",
+        suffix: "per week",
+        displayAnswer: "89",
+        accepted: ["89", "89.00", "eighty-nine", "eighty nine"],
+        explanation: '89. The woman says for children who are fourteen, fifteen or sixteen, "the price is only eighty-nine pounds for a week."'
+      },
+      {
+        num: 22,
+        label: "Children must take their own:",
+        prefix: "",
+        suffix: "",
+        displayAnswer: "lunch",
+        accepted: ["lunch", "lunches"],
+        explanation: 'lunch. The woman says "The only thing you should bring with you is your lunch." Bring means to take with you.'
+      },
+      {
+        num: 23,
+        label: "There is a show every:",
+        prefix: "",
+        suffix: "",
+        displayAnswer: "Friday",
+        accepted: ["friday", "fri", "week", "friday afternoon"],
+        explanation: 'Friday. The woman says family and friends can watch a "special show on Friday afternoon."'
+      },
+      {
+        num: 24,
+        label: "The first summer course starts on:",
+        prefix: "21st",
+        suffix: "",
+        displayAnswer: "July",
+        accepted: ["july"],
+        explanation: 'July. The woman says "The first summer course begins on July the twenty-first."'
+      },
+      {
+        num: 25,
+        label: "Phone number:",
+        prefix: "",
+        suffix: "",
+        displayAnswer: "8447 6953",
+        accepted: ["84476953"],
+        stripSpaces: true,
+        explanation: '8447 6953. The woman says "The phone number is eight double four seven, six nine five three."'
+      }
+    ],
+    script: [
+      { speaker: "Woman", text: "Do you love {{singing}}, {{dancing}} and {{acting}}? Then come to Silver {{Star}} {{Theatre}} School. We have {{courses}} every week during the school {{holidays}} for children between {{nine}} and {{sixteen}} years old." },
+      { speaker: "Woman", text: "If you are {{fourteen}}, fifteen or sixteen, the {{price}} is only {{eighty}}-{{nine}} pounds for a week. If you are {{under}} fourteen, it costs {{ninety}}-{{five}} pounds per week. You'll find we are {{cheaper}} than other theatre schools but much {{better}}!", ev: "21" },
+      { speaker: "Woman", text: "The only thing you should {{bring}} with you is your {{lunch}}. We will give you any {{special}} {{clothes}} you need.", ev: "22" },
+      { speaker: "Woman", text: "From Monday to {{Thursday}} you will work really {{hard}}. Then {{family}} and {{friends}} can come and watch you in a special {{show}} on {{Friday}} {{afternoon}}. For many people, this is the {{best}} day of the week.", ev: "23" },
+      { speaker: "Woman", text: "The first {{summer}} course {{begins}} on {{July}} the {{twenty}}-{{first}} and you must {{book}} by the {{twelfth}}. If you want to {{join}} the Silver Star school, call Mary and ask for a {{booking}} {{form}} today. The phone {{number}} is {{eight}} {{double}} four seven, six nine five {{three}}, and you can call between nine a.m. and five p.m. every day.", ev: "24, 25" }
+    ]
+  }
+];
+
+/* State */
+const state = {
+  partScores: { 1: null, 2: null, 3: null, 4: null, 5: null },
+  part2Selections: { 6: null, 7: null, 8: null, 9: null, 10: null },
+  part2ActiveSlot: 6,
+  activeAudioPartId: 1,
+  focusedDictInput: {}
+};
+
+const audioPlayers = {};
+
+function formatTime(sec) {
+  if (!isFinite(sec) || sec < 0) return "00:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function normalizeAnswer(val, stripSpaces = false) {
+  let s = (val || "").trim().toLowerCase().replace(/^£/, "").trim();
+  s = s.replace(/\s+/g, " ");
+  if (stripSpaces) s = s.replace(/[\s\-]/g, "");
+  return s;
+}
+
+function renderAllParts() {
+  const root = document.getElementById("test-root");
+  root.innerHTML = TEST_DATA.map(part => `
+    <section class="part-card" id="part-${part.id}">
+      <div class="part-header">
+        <div class="part-badge">🎧 ${part.title}</div>
+        <span class="part-range">${part.range}</span>
+      </div>
+
+      <div class="instructions">
+        ${part.instructions.map(line => `<p>${line}</p>`).join("")}
+      </div>
+
+      <!-- Audio Player -->
+      <div class="audio-bar" id="audio-bar-${part.id}">
+        <audio id="audio-${part.id}" preload="metadata">
+          <source src="${part.audioSrc}" type="audio/mpeg">
+        </audio>
+        <button class="audio-btn" id="play-btn-${part.id}" title="Play / Pause" aria-label="Play or pause Part ${part.id}">▶</button>
+        <button class="skip-btn" data-part="${part.id}" data-skip="-5" title="Back 5 seconds">↺ 5s</button>
+        <button class="skip-btn" data-part="${part.id}" data-skip="5" title="Forward 5 seconds">5s ↻</button>
+        <div class="audio-progress-wrap">
+          <input type="range" class="audio-range" id="range-${part.id}" min="0" max="100" value="0" step="0.1" />
+          <span class="audio-time" id="time-${part.id}">00:00 / 00:00</span>
+        </div>
+        <select class="speed-select" id="speed-${part.id}" title="Playback speed">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.25">1.25×</option>
+        </select>
+      </div>
+
+      <!-- Questions -->
+      <div class="part-questions">
+        ${renderPartBody(part)}
+      </div>
+
+      <!-- Actions -->
+      <div class="action-bar">
+        <button class="btn btn-primary" onclick="checkPart(${part.id})">✓ Check my answers</button>
+        <button class="btn btn-outline" id="btn-exp-${part.id}" onclick="togglePanel('exp-panel-${part.id}')">💡 Show Answers &amp; Explanations</button>
+        <button class="btn btn-soft" id="btn-script-${part.id}" onclick="togglePanel('script-panel-${part.id}')">📝 Audioscript &amp; Practice Dictation</button>
+        <span class="part-score-pill" id="score-pill-${part.id}"></span>
+      </div>
+
+      <!-- Explanations Panel -->
+      <div class="collapsible-panel" id="exp-panel-${part.id}">
+        ${renderExplanations(part)}
+      </div>
+
+      <!-- Audioscript & Dictation Panel -->
+      <div class="collapsible-panel" id="script-panel-${part.id}">
+        ${renderScriptPanel(part)}
+      </div>
+    </section>
+  `).join("");
+
+  initAudioPlayers();
+  initInteractions();
+  updatePart2UI();
+  TEST_DATA.forEach(p => updateDictationProgress(p.id));
+}
+
+function renderPartBody(part) {
+  if (part.type === "picture_mcq") {
+    return part.questions.map(q => `
+      <div class="q-block" id="q-block-${q.num}">
+        <div class="q-title"><span class="q-num">${q.num}</span><span>${q.text}</span></div>
+        <div class="pic-grid">
+          ${q.options.map(opt => `
+            <label class="pic-option" data-q="${q.num}" data-val="${opt.key}">
+              <input type="radio" name="q${q.num}" value="${opt.key}" />
+              <span class="pic-letter">${opt.key}</span>
+              <div class="pic-svg">${opt.svg}</div>
+              <span class="pic-caption">${opt.label}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  if (part.type === "matching") {
+    return `
+      <div class="activities-pool">
+        <div class="pool-label">Clothes (Click a day slot, then click an item A–H)</div>
+        <div class="chips-wrap" id="p2-chips">
+          ${part.activities.map(act => `
+            <button type="button" class="activity-chip ${act.example ? 'is-example' : ''}"
+              data-act="${act.key}" ${act.example ? 'disabled' : ''}>
+              <span class="chip-letter">${act.key}</span>
+              <span>${act.label}${act.example ? ' (Example)' : ''}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+      <p class="match-hint">Tip: Click a clothing chip to fill the highlighted day, or click <strong>×</strong> to clear a choice.</p>
+      <div class="match-list">
+        <div class="match-row example-row">
+          <div class="person-name"><span class="q-num">0</span> ${part.exampleRow.person}</div>
+          <div class="slot-box">
+            <span class="slot-pill">${part.exampleRow.key} · ${part.exampleRow.label}</span>
+          </div>
+        </div>
+        ${part.questions.map(q => `
+          <div class="match-row" id="match-row-${q.num}" data-slot="${q.num}">
+            <div class="person-name"><span class="q-num">${q.num}</span> ${q.person}</div>
+            <div class="slot-box" id="slot-box-${q.num}"></div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if (part.type === "mcq") {
+    return `
+      <div class="example-box">
+        <strong>Example:</strong> ${part.example.q} &nbsp;→&nbsp; <strong>${part.example.a}</strong>
+      </div>
+      ${part.questions.map(q => `
+        <div class="q-block" id="q-block-${q.num}">
+          <div class="q-title"><span class="q-num">${q.num}</span><span>${q.text}</span></div>
+          <div class="mcq-options">
+            ${q.options.map(opt => `
+              <label class="mcq-option" data-q="${q.num}" data-val="${opt.key}">
+                <input type="radio" name="q${q.num}" value="${opt.key}" />
+                <span class="mcq-letter">${opt.key}</span>
+                <span>${opt.label}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  if (part.type === "note_fill") {
+    return `
+      <div class="note-sheet">
+        <div class="note-sheet-title">${part.sheetTitle}</div>
+        ${part.rows.map(row => {
+          if (row.staticText) {
+            return `
+              <div class="note-row">
+                <div class="note-label">${row.label}</div>
+                <div class="note-value"><strong>${row.staticText}</strong></div>
+              </div>
+            `;
+          }
+          return `
+            <div class="note-row">
+              <div class="note-label">${row.label}</div>
+              <div class="note-value">
+                <span class="q-num">${row.num}</span>
+                ${row.prefix ? `<span><strong>${row.prefix}</strong></span>` : ""}
+                <input type="text" class="gap-input" id="input-${row.num}" autocomplete="off" spellcheck="false" placeholder="Type answer..." />
+                ${row.suffix ? `<span>${row.suffix}</span>` : ""}
+                <span class="inline-feedback" id="fb-${row.num}"></span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+}
+
+function renderExplanations(part) {
+  const items = part.type === "note_fill"
+    ? part.rows.filter(r => r.num)
+    : part.questions;
+
+  return items.map(item => {
+    const ansLabel = item.displayAnswer || item.answer;
+    return `
+      <div class="exp-item">
+        <span class="exp-ans">${item.num}. ${ansLabel}</span>
+        <span>${item.explanation}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function parseScriptForMode(part, mode) {
+  let gapIndex = 0;
+  return part.script.map(entry => {
+    if (entry.heading) {
+      return `<div class="script-q-heading">${entry.heading}</div>`;
+    }
+    const processed = entry.text.replace(/\{\{([^}]+)\}\}/g, (_, word) => {
+      gapIndex++;
+      if (mode === "full") {
+        return `<span class="full-kw">${word}</span>`;
+      }
+      const w = Math.max(word.length + 2, 5);
+      return `<input type="text" class="dict-input" data-part="${part.id}" data-idx="${gapIndex}" data-answer="${word}" style="width:${w}ch" autocomplete="off" spellcheck="false" aria-label="Missing word ${gapIndex}" />`;
+    });
+    const evBadge = (mode === "full" && entry.ev) ? `<span class="ev-tag">(${entry.ev})</span>` : "";
+    return `<div class="script-line"><span class="speaker">${entry.speaker}:</span> ${processed}${evBadge}</div>`;
+  }).join("");
+}
+
+function renderScriptPanel(part) {
+  return `
+    <div class="script-header">
+      <div class="script-title-wrap">
+        <h3>Audioscript <span class="badge-new">Practice Dictation</span></h3>
+        <p class="script-sub">Listen and type the missing words.</p>
+      </div>
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" data-part="${part.id}" data-mode="dictation" onclick="switchScriptMode(${part.id}, 'dictation')">Key Words</button>
+        <button type="button" class="mode-tab" data-part="${part.id}" data-mode="full" onclick="switchScriptMode(${part.id}, 'full')">Full Script</button>
+      </div>
+    </div>
+
+    <div class="dictation-controls" id="dict-controls-${part.id}">
+      <div class="dictation-toolbar">
+        <button type="button" class="btn btn-outline btn-sm" onclick="dictationHint(${part.id})">💡 Hint</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="dictationShowWord(${part.id})">👁 Show word</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="dictationReset(${part.id})">↺ Reset</button>
+        <span class="dictation-progress" id="dict-prog-${part.id}">0 / 0 words</span>
+      </div>
+      <div class="shortcut-note">
+        <span><span class="kbd">Ctrl</span> back 5s &amp; play</span>
+        <span><span class="kbd">Esc</span> pause / play</span>
+        <span><span class="kbd">Tab</span> next gap</span>
+        <span>· Use English letters only (a–z). Turn off Vietnamese input (Telex/VNI).</span>
+      </div>
+    </div>
+
+    <div class="script-body" id="script-dict-${part.id}">
+      ${parseScriptForMode(part, "dictation")}
+    </div>
+    <div class="script-body" id="script-full-${part.id}" style="display:none;">
+      ${parseScriptForMode(part, "full")}
+    </div>
+  `;
+}
+
+/* Audio Player Initialization */
+function initAudioPlayers() {
+  TEST_DATA.forEach(part => {
+    const audio = document.getElementById(`audio-${part.id}`);
+    const playBtn = document.getElementById(`play-btn-${part.id}`);
+    const range = document.getElementById(`range-${part.id}`);
+    const timeEl = document.getElementById(`time-${part.id}`);
+    const speedSel = document.getElementById(`speed-${part.id}`);
+    const bar = document.getElementById(`audio-bar-${part.id}`);
+
+    audioPlayers[part.id] = audio;
+
+    const setActiveAudio = () => {
+      state.activeAudioPartId = part.id;
+      document.querySelectorAll(".audio-bar").forEach(el => el.classList.remove("active-audio"));
+      bar.classList.add("active-audio");
+    };
+
+    playBtn.addEventListener("click", () => {
+      setActiveAudio();
+      if (audio.paused) {
+        pauseOtherAudios(part.id);
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      setActiveAudio();
+      playBtn.textContent = "❚❚";
+    });
+    audio.addEventListener("pause", () => { playBtn.textContent = "▶"; });
+    audio.addEventListener("ended", () => { playBtn.textContent = "▶"; });
+
+    audio.addEventListener("loadedmetadata", () => {
+      range.max = audio.duration || 100;
+      timeEl.textContent = `${formatTime(0)} / ${formatTime(audio.duration)}`;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (!isNaN(audio.duration)) {
+        range.max = audio.duration;
+        range.value = audio.currentTime;
+        timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+      }
+    });
+
+    range.addEventListener("input", () => {
+      setActiveAudio();
+      audio.currentTime = parseFloat(range.value);
+    });
+
+    speedSel.addEventListener("change", () => {
+      audio.playbackRate = parseFloat(speedSel.value);
+    });
+  });
+
+  document.querySelectorAll(".skip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pid = Number(btn.dataset.part);
+      const delta = Number(btn.dataset.skip);
+      const audio = audioPlayers[pid];
+      if (!audio) return;
+      state.activeAudioPartId = pid;
+      audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + delta));
+    });
+  });
+}
+
+function pauseOtherAudios(exceptId) {
+  Object.entries(audioPlayers).forEach(([id, audio]) => {
+    if (Number(id) !== exceptId && !audio.paused) audio.pause();
+  });
+}
+
+/* Interactive Listeners */
+function initInteractions() {
+  // Part 1 & Part 3 selections
+  document.querySelectorAll(".pic-option, .mcq-option").forEach(label => {
+    label.addEventListener("click", () => {
+      const qNum = label.dataset.q;
+      const input = label.querySelector("input");
+      input.checked = true;
+      document.querySelectorAll(`[data-q="${qNum}"]`).forEach(el => {
+        el.classList.remove("selected", "correct-choice", "wrong-choice");
+      });
+      label.classList.add("selected");
+      const block = document.getElementById(`q-block-${qNum}`);
+      if (block) block.classList.remove("is-correct", "is-wrong");
+    });
+  });
+
+  // Part 2 Matching slots
+  document.querySelectorAll(".match-row[data-slot]").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if (e.target.classList.contains("clear-slot")) return;
+      state.part2ActiveSlot = Number(row.dataset.slot);
+      updatePart2UI();
+    });
+  });
+
+  // Part 2 Chips
+  document.querySelectorAll("#p2-chips .activity-chip:not(.is-example)").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const key = chip.dataset.act;
+      const slot = state.part2ActiveSlot || findFirstEmptyPart2Slot();
+      if (!slot) return;
+      state.part2Selections[slot] = key;
+      const row = document.getElementById(`match-row-${slot}`);
+      if (row) row.classList.remove("is-correct", "is-wrong");
+      const nextEmpty = findFirstEmptyPart2Slot();
+      if (nextEmpty) state.part2ActiveSlot = nextEmpty;
+      updatePart2UI();
+    });
+  });
+
+  // Part 4 & 5 inputs reset style on typing
+  document.querySelectorAll(".gap-input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      inp.classList.remove("is-correct", "is-wrong");
+      const num = inp.id.replace("input-", "");
+      const fb = document.getElementById(`fb-${num}`);
+      if (fb) fb.textContent = "";
+    });
+  });
+
+  // Dictation inputs
+  document.querySelectorAll(".dict-input").forEach(inp => {
+    const pid = Number(inp.dataset.part);
+    inp.addEventListener("focus", () => {
+      state.focusedDictInput[pid] = inp;
+      state.activeAudioPartId = pid;
+      document.querySelectorAll(".audio-bar").forEach(el => el.classList.remove("active-audio"));
+      const bar = document.getElementById(`audio-bar-${pid}`);
+      if (bar) bar.classList.add("active-audio");
+    });
+
+    inp.addEventListener("input", () => {
+      const target = inp.dataset.answer.toLowerCase();
+      const val = inp.value.trim().toLowerCase();
+      inp.classList.remove("dict-correct", "dict-wrong");
+      if (val === target) {
+        inp.value = inp.dataset.answer;
+        inp.classList.add("dict-correct");
+        updateDictationProgress(pid);
+        focusNextDictInput(pid, inp);
+      } else {
+        updateDictationProgress(pid);
+      }
+    });
+
+    inp.addEventListener("blur", () => {
+      const target = inp.dataset.answer.toLowerCase();
+      const val = inp.value.trim().toLowerCase();
+      if (val && val !== target) {
+        inp.classList.add("dict-wrong");
+      }
+    });
+
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const target = inp.dataset.answer.toLowerCase();
+        const val = inp.value.trim().toLowerCase();
+        if (val !== target && val !== "") inp.classList.add("dict-wrong");
+        focusNextDictInput(pid, inp);
+      }
+    });
+  });
+
+  // Keyboard shortcuts for Dictation (Ctrl = rewind 5s & play, Esc = pause/play)
+  let ctrlUsedWithOtherKey = false;
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Control") {
+      ctrlUsedWithOtherKey = false;
+    } else if (e.ctrlKey) {
+      ctrlUsedWithOtherKey = true;
+    }
+
+    if (e.key === "Escape") {
+      const activeAudio = audioPlayers[state.activeAudioPartId];
+      if (!activeAudio) return;
+      e.preventDefault();
+      if (activeAudio.paused) {
+        pauseOtherAudios(state.activeAudioPartId);
+        activeAudio.play().catch(() => {});
+      } else {
+        activeAudio.pause();
+      }
+    }
+  });
+
+  document.addEventListener("keyup", (e) => {
+    if (e.key === "Control" && !ctrlUsedWithOtherKey) {
+      const activeEl = document.activeElement;
+      if (activeEl && activeEl.classList.contains("dict-input")) {
+        const pid = Number(activeEl.dataset.part);
+        const audio = audioPlayers[pid];
+        if (audio) {
+          audio.currentTime = Math.max(0, audio.currentTime - 5);
+          pauseOtherAudios(pid);
+          audio.play().catch(() => {});
+        }
+      }
+    }
+  });
+}
+
+function findFirstEmptyPart2Slot() {
+  for (let n = 6; n <= 10; n++) {
+    if (!state.part2Selections[n]) return n;
+  }
+  return null;
+}
+
+function updatePart2UI() {
+  const part2 = TEST_DATA.find(p => p.id === 2);
+  const actMap = Object.fromEntries(part2.activities.map(a => [a.key, a.label]));
+  const usedKeys = new Set(Object.values(state.part2Selections).filter(Boolean));
+
+  for (let n = 6; n <= 10; n++) {
+    const row = document.getElementById(`match-row-${n}`);
+    const box = document.getElementById(`slot-box-${n}`);
+    if (!row || !box) continue;
+
+    row.classList.toggle("active-slot", state.part2ActiveSlot === n);
+    const chosen = state.part2Selections[n];
+    if (chosen) {
+      box.innerHTML = `
+        <span class="slot-pill">
+          ${chosen} · ${actMap[chosen]}
+          <button type="button" class="clear-slot" title="Remove" onclick="clearPart2Slot(${n})">×</button>
+        </span>
+      `;
+    } else {
+      box.innerHTML = `<span class="slot-placeholder">Choose A–H</span>`;
+    }
+  }
+
+  document.querySelectorAll("#p2-chips .activity-chip:not(.is-example)").forEach(chip => {
+    chip.classList.toggle("used-chip", usedKeys.has(chip.dataset.act));
+  });
+}
+
+window.clearPart2Slot = function(num) {
+  state.part2Selections[num] = null;
+  state.part2ActiveSlot = num;
+  const row = document.getElementById(`match-row-${num}`);
+  if (row) row.classList.remove("is-correct", "is-wrong");
+  updatePart2UI();
+};
+
+/* Check Answers Per Part */
+window.checkPart = function(partId) {
+  const part = TEST_DATA.find(p => p.id === partId);
+  let score = 0;
+
+  if (part.type === "picture_mcq" || part.type === "mcq") {
+    part.questions.forEach(q => {
+      const checked = document.querySelector(`input[name="q${q.num}"]:checked`);
+      const userVal = checked ? checked.value : null;
+      const block = document.getElementById(`q-block-${q.num}`);
+      document.querySelectorAll(`[data-q="${q.num}"]`).forEach(el => {
+        el.classList.remove("correct-choice", "wrong-choice");
+      });
+
+      const isCorrect = userVal === q.answer;
+      if (isCorrect) score++;
+
+      block.classList.remove("is-correct", "is-wrong");
+      block.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+      if (userVal) {
+        const chosenEl = document.querySelector(`[data-q="${q.num}"][data-val="${userVal}"]`);
+        if (chosenEl) chosenEl.classList.add(isCorrect ? "correct-choice" : "wrong-choice");
+      }
+      if (!isCorrect) {
+        const rightEl = document.querySelector(`[data-q="${q.num}"][data-val="${q.answer}"]`);
+        if (rightEl) rightEl.classList.add("correct-choice");
+      }
+    });
+  }
+
+  if (part.type === "matching") {
+    part.questions.forEach(q => {
+      const userVal = state.part2Selections[q.num];
+      const row = document.getElementById(`match-row-${q.num}`);
+      const isCorrect = userVal === q.answer;
+      if (isCorrect) score++;
+      row.classList.remove("is-correct", "is-wrong");
+      row.classList.add(isCorrect ? "is-correct" : "is-wrong");
+    });
+  }
+
+  if (part.type === "note_fill") {
+    part.rows.filter(r => r.num).forEach(row => {
+      const inp = document.getElementById(`input-${row.num}`);
+      const fb = document.getElementById(`fb-${row.num}`);
+      const userVal = normalizeAnswer(inp.value, row.stripSpaces);
+      const accepted = row.accepted.map(a => normalizeAnswer(a, row.stripSpaces));
+      const isCorrect = userVal !== "" && accepted.includes(userVal);
+
+      inp.classList.remove("is-correct", "is-wrong");
+      inp.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+      if (isCorrect) {
+        score++;
+        fb.className = "inline-feedback ok";
+        fb.textContent = "✓ Correct";
+      } else {
+        fb.className = "inline-feedback err";
+        fb.textContent = `✗ Answer: ${row.displayAnswer}`;
+      }
+    });
+  }
+
+  state.partScores[partId] = score;
+  const pill = document.getElementById(`score-pill-${partId}`);
+  pill.className = `part-score-pill show ${score >= 4 ? "good" : score >= 2 ? "mid" : "low"}`;
+  pill.textContent = `Score: ${score} / 5`;
+
+  const navPill = document.getElementById(`nav-p${partId}`);
+  if (navPill) {
+    navPill.classList.add("done");
+    navPill.textContent = `P${partId}: ${score}/5`;
+  }
+  updateTotalScore();
+};
+
+function updateTotalScore() {
+  const total = Object.values(state.partScores).reduce((sum, v) => sum + (v || 0), 0);
+  document.getElementById("total-score-badge").textContent = `${total} / 25`;
+}
+
+/* Panels & Script Modes */
+window.togglePanel = function(panelId) {
+  const el = document.getElementById(panelId);
+  if (el) el.classList.toggle("open");
+};
+
+window.switchScriptMode = function(partId, mode) {
+  const dictBox = document.getElementById(`script-dict-${partId}`);
+  const fullBox = document.getElementById(`script-full-${partId}`);
+  const controls = document.getElementById(`dict-controls-${partId}`);
+
+  dictBox.style.display = mode === "dictation" ? "block" : "none";
+  controls.style.display = mode === "dictation" ? "block" : "none";
+  fullBox.style.display = mode === "full" ? "block" : "none";
+
+  document.querySelectorAll(`.mode-tab[data-part="${partId}"]`).forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.mode === mode);
+  });
+};
+
+/* Practice Dictation Helpers */
+function getPartDictInputs(partId) {
+  return Array.from(document.querySelectorAll(`#script-dict-${partId} .dict-input`));
+}
+
+function getTargetDictInput(partId) {
+  const focused = state.focusedDictInput[partId];
+  if (focused && !focused.classList.contains("dict-correct")) return focused;
+  const all = getPartDictInputs(partId);
+  return all.find(i => !i.classList.contains("dict-correct")) || all[0];
+}
+
+function focusNextDictInput(partId, currentInput) {
+  const all = getPartDictInputs(partId);
+  const idx = all.indexOf(currentInput);
+  for (let i = idx + 1; i < all.length; i++) {
+    if (!all[i].classList.contains("dict-correct")) {
+      all[i].focus();
+      return;
+    }
+  }
+}
+
+function updateDictationProgress(partId) {
+  const all = getPartDictInputs(partId);
+  const solved = all.filter(i => i.classList.contains("dict-correct")).length;
+  const badge = document.getElementById(`dict-prog-${partId}`);
+  if (badge) badge.textContent = `${solved} / ${all.length} words`;
+}
+
+window.dictationHint = function(partId) {
+  const inp = getTargetDictInput(partId);
+  if (!inp) return;
+  const target = inp.dataset.answer;
+  const current = inp.value.trim();
+  let matchLen = 0;
+  while (matchLen < current.length && matchLen < target.length &&
+         current[matchLen].toLowerCase() === target[matchLen].toLowerCase()) {
+    matchLen++;
+  }
+  const nextLen = Math.min(matchLen + 1, target.length);
+  inp.value = target.slice(0, nextLen);
+  inp.focus();
+  inp.dispatchEvent(new Event("input"));
+};
+
+window.dictationShowWord = function(partId) {
+  const inp = getTargetDictInput(partId);
+  if (!inp) return;
+  inp.value = inp.dataset.answer;
+  inp.focus();
+  inp.dispatchEvent(new Event("input"));
+};
+
+window.dictationReset = function(partId) {
+  const all = getPartDictInputs(partId);
+  all.forEach(inp => {
+    inp.value = "";
+    inp.classList.remove("dict-correct", "dict-wrong");
+  });
+  state.focusedDictInput[partId] = all[0] || null;
+  updateDictationProgress(partId);
+  if (all[0]) all[0].focus();
+};
+
+renderAllParts();
+</script>
+</body>
+</html>
