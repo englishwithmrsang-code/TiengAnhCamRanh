@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collocations – Gap Fill (300 Questions | A2–B2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 84px;
+      border-bottom: 2px dashed #64748b;
+      text-align: center;
+      padding: 0 6px;
+      font-weight: 700;
+      color: #475569;
+      transition: all 0.2s ease;
+    }
+    .colloc-hl {
+      background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+      color: #854d0e;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 rgba(202, 138, 4, 0.35);
+    }
+    .opt-btn {
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .opt-correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+    .opt-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    .opt-dim {
+      opacity: 0.58;
+    }
+    .tab-btn.active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-blue-600"></i>
+            COLLOCATIONS – GAP FILL <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">300 CÂU • A2–B2</span>
+          </h1>
+          <p class="text-xs text-slate-500 mt-0.5">Nhấp vào đáp án để xem kết quả, dịch nghĩa câu (chữ nhỏ), highlight collocation &amp; giải thích.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <div class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg">
+            Tab này: <span id="tab-score">0</span>/<span id="tab-done">0</span> (50)
+          </div>
+          <div class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">
+            Tổng: <span id="total-correct">0</span>/<span id="total-done">0</span> (300)
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Tabs -->
+      <div id="tab-bar" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mt-3"></div>
+
+      <!-- Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2.5 border-t border-slate-100 text-xs">
+        <div class="flex items-center gap-1.5">
+          <button onclick="setFilter('all')" id="flt-all" class="flt-btn px-2.5 py-1 rounded-md border font-medium bg-slate-800 text-white border-slate-800">Tất cả (50)</button>
+          <button onclick="setFilter('unanswered')" id="flt-unanswered" class="flt-btn px-2.5 py-1 rounded-md border font-medium bg-white text-slate-600 border-slate-300 hover:bg-slate-50">Chưa làm</button>
+          <button onclick="setFilter('wrong')" id="flt-wrong" class="flt-btn px-2.5 py-1 rounded-md border font-medium bg-white text-slate-600 border-slate-300 hover:bg-slate-50">Làm sai</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="revealCurrentTab()" class="px-2.5 py-1 rounded-md border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 font-medium">
+            <i class="fa-solid fa-eye mr-1"></i>Hiện đáp án tab này
+          </button>
+          <button onclick="resetCurrentTab()" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium">
+            <i class="fa-solid fa-rotate-right mr-1"></i>Làm lại &amp; trộn tab này
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 mt-5">
+    <div id="tab-heading" class="mb-4 flex items-center justify-between">
+      <h2 class="text-base sm:text-lg font-bold text-blue-900"></h2>
+      <div class="w-36 sm:w-52 bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div id="tab-progress-bar" class="bg-blue-600 h-2 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="quiz-container" class="space-y-3.5"></div>
+
+    <!-- Bottom Tab Navigation -->
+    <div class="mt-8 flex items-center justify-between pt-4 border-t border-slate-200">
+      <button id="prev-tab-btn" onclick="switchTab(currentTab - 1)" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+        <i class="fa-solid fa-arrow-left mr-1.5"></i>Tab trước
+      </button>
+      <span id="bottom-tab-label" class="text-xs font-semibold text-slate-500"></span>
+      <button id="next-tab-btn" onclick="switchTab(currentTab + 1)" class="px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40">
+        Tab tiếp theo<i class="fa-solid fa-arrow-right ml-1.5"></i>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // Format mỗi dòng: Question|CorrectOption|Opt2|Opt3|Opt4|CollocationHighlight|VietnameseSentence|Explanation
+    const RAW_DATA = `
+Students should ___ information through reading and discussion.|absorb|accomplish|assign|adjust|absorb information|Học sinh nên tiếp thu thông tin qua việc đọc và thảo luận.|tiếp thu thông tin (động từ absorb đi tự nhiên với information/knowledge).
+Young children may find ___ ideas difficult to understand.|abstract|affordable|athletic|casual|abstract ideas|Trẻ nhỏ có thể thấy những ý tưởng trừu tượng khó hiểu.|ý tưởng trừu tượng.
+He speaks English with a strong ___.|accent|asset|arrow|award|strong accent|Anh ấy nói tiếng Anh với chất giọng rất đậm.|chất giọng đậm/nặng (dùng strong accent, không dùng heavy/big).
+I deleted the important file ___.|by accident|by chance of|in detail|on purpose of|by accident|Tôi đã lỡ xóa mất tệp quan trọng.|vô tình, tình cờ (trái nghĩa với on purpose).
+The university will ___ for students from other cities.|provide accommodation|make a decision|do research|take responsibility|provide accommodation|Trường đại học sẽ cung cấp chỗ ở cho sinh viên từ các thành phố khác.|cung cấp chỗ ở.
+We found clean and comfortable ___ near the beach.|accommodation|agriculture|animation|equipment|comfortable accommodation|Chúng tôi tìm được chỗ ở sạch sẽ và thoải mái gần bãi biển.|chỗ ở thoải mái (accommodation là danh từ không đếm được).
+With regular practice, you can ___ your goals.|accomplish|disturb|distract|eliminate|accomplish your goals|Với việc luyện tập đều đặn, bạn có thể hoàn thành mục tiêu của mình.|đạt được/hoàn thành mục tiêu.
+The company is looking for a qualified ___.|accountant|analyst|commander|collector|qualified accountant|Công ty đang tìm kiếm một kế toán viên có trình độ chuyên môn.|kế toán viên có bằng cấp/chuyên môn.
+This machine can measure temperature with high ___.|accuracy|awareness|creativity|diversity|with high accuracy|Chiếc máy này có thể đo nhiệt độ với độ chính xác cao.|với độ chính xác cao.
+Please ___ what happened during the meeting.|accurately describe|heavily depend|deeply disturb|widely classify|accurately describe|Vui lòng mô tả chính xác những gì đã xảy ra trong cuộc họp.|mô tả một cách chính xác.
+Be careful when handling a strong ___ in the laboratory.|acid|asset|carbon|compound|strong acid|Hãy cẩn thận khi xử lý axit mạnh trong phòng thí nghiệm.|axit mạnh.
+The farm covers a large ___ of land.|area|accent|arrow|interval|large area of land|Trang trại trải rộng trên một vùng đất lớn.|một diện tích/vùng đất rộng lớn.
+You need to click the link to ___ your account.|activate|eliminate|isolate|classify|activate your account|Bạn cần nhấp vào liên kết để kích hoạt tài khoản của mình.|kích hoạt tài khoản.
+Parents are concerned about internet ___ among teenagers.|addiction|assumption|attachment|assistance|internet addiction|Phụ huynh lo ngại về tình trạng nghiện internet ở thanh thiếu niên.|chứng nghiện internet.
+Please contact us if you need ___ information.|additional|adequate|distant|dominant|additional information|Vui lòng liên hệ với chúng tôi nếu bạn cần thêm thông tin.|thông tin bổ sung/thêm.
+Teenagers need ___ sleep to stay healthy.|adequate|abstract|awkward|ambitious|adequate sleep|Thanh thiếu niên cần ngủ đủ giấc để giữ gìn sức khỏe.|giấc ngủ đầy đủ.
+Make sure you are ___ prepared for the exam.|adequately|annually|literally|desperately|adequately prepared|Hãy đảm bảo bạn đã chuẩn bị đầy đủ cho kỳ thi.|được chuẩn bị đầy đủ.
+You can ___ the settings to make the screen brighter.|adjust|assign|absorb|assure|adjust the settings|Bạn có thể điều chỉnh cài đặt để làm màn hình sáng hơn.|điều chỉnh các thiết lập/cài đặt.
+The shop sells good-quality products at an ___ price.|affordable|astonishing|excessive|compulsory|affordable price|Cửa hàng bán sản phẩm chất lượng tốt với mức giá phải chăng.|mức giá phải chăng/hợp túi tiền.
+The community centre offers activities for ___ people.|elderly|distant|dominant|athletic|elderly people|Trung tâm cộng đồng tổ chức các hoạt động cho người cao tuổi.|người cao tuổi (cách nói lịch sự hơn old people).
+Technology has changed modern ___ significantly.|agriculture|animation|accommodation|civilization|modern agriculture|Công nghệ đã làm thay đổi đáng kể nền nông nghiệp hiện đại.|nền nông nghiệp hiện đại.
+The museum is popular with every foreign ___.|visitor|ancestor|founder|collector|foreign visitor|Bảo tàng rất được lòng mọi du khách nước ngoài.|du khách nước ngoài.
+New employees will work ___ experienced staff.|alongside|altogether|annually|briefly|work alongside|Nhân viên mới sẽ làm việc cùng với các nhân viên giàu kinh nghiệm.|làm việc sát cánh/cùng với ai.
+The new design is ___ different from the old one.|completely|barely|frequently|appropriately|completely different|Thiết kế mới hoàn toàn khác với thiết kế cũ.|hoàn toàn khác biệt.
+The school has an ___ plan to improve students' English.|ambitious|adequate|awkward|distant|ambitious plan|Nhà trường có một kế hoạch đầy tham vọng nhằm nâng cao tiếng Anh cho học sinh.|kế hoạch đầy tham vọng.
+You should ___ if someone is seriously injured.|call an ambulance|make an apology|place a bid|take a cruise|call an ambulance|Bạn nên gọi xe cấp cứu nếu có ai đó bị thương nặng.|gọi xe cấp cứu.
+He told us an ___ story about his first day at work.|amusing|excessive|compulsory|distant|amusing story|Anh ấy kể cho chúng tôi một câu chuyện vui nhộn về ngày đầu đi làm.|câu chuyện thú vị/hài hước.
+A market ___ studies trends and business data.|analyst|accountant|composer|commander|market analyst|Chuyên viên phân tích thị trường nghiên cứu các xu hướng và dữ liệu kinh doanh.|nhà phân tích thị trường.
+This family tree shows one of our distant ___.|ancestors|applicants|investors|broadcasters|distant ancestors|Cây gia phả này cho thấy một trong những tổ tiên xa xưa của chúng tôi.|tổ tiên xa xưa.
+The children watched an ___ film together.|animated|athletic|abstract|affordable|animated film|Lũ trẻ cùng nhau xem một bộ phim hoạt hình.|phim hoạt hình.
+The school holds an ___ event every December.|annual|awkward|ancient|adequate|annual event|Nhà trường tổ chức một sự kiện thường niên vào tháng 12 hằng năm.|sự kiện thường niên/hằng năm.
+Good managers try to ___ problems before they happen.|anticipate|eliminate|disturb|confess|anticipate problems|Những nhà quản lý giỏi luôn cố gắng lường trước vấn đề trước khi chúng xảy ra.|dự đoán/lường trước vấn đề.
+Too much pressure can ___ among students.|cause anxiety|boost confidence|make progress|raise awareness|cause anxiety|Quá nhiều áp lực có thể gây lo âu cho học sinh.|gây ra sự lo âu/căng thẳng.
+You should ___ when you make a mistake.|make an apology|make a bargain|make a donation|make a forecast|make an apology|Bạn nên xin lỗi khi mắc sai lầm.|đưa ra lời xin lỗi (dùng make + an apology).
+Each job ___ must complete this form.|applicant|ancestor|accountant|collector|job applicant|Mỗi ứng viên xin việc phải hoàn thành mẫu đơn này.|ứng viên xin việc.
+Students are expected to ___ in class.|behave appropriately|consume considerably|differ dramatically|depart annually|behave appropriately|Học sinh được kỳ vọng cư xử đúng mực trong lớp học.|cư xử đúng mực/phù hợp.
+At the junction, ___ to find the exit.|follow the arrow|chase the arrow|compose the arrow|absorb the arrow|follow the arrow|Tại ngã rẽ, hãy đi theo mũi tên để tìm lối ra.|đi theo hướng mũi tên.
+The gallery displays original ___ by local artists.|artwork|agriculture|accommodation|animation|original artwork|Phòng trưng bày giới thiệu các tác phẩm nghệ thuật nguyên bản của nghệ sĩ địa phương.|tác phẩm nghệ thuật nguyên bản.
+Good communication is a valuable ___ in any workplace.|asset|acid|accent|arrow|valuable asset|Giao tiếp tốt là một tài sản quý giá ở bất kỳ nơi làm việc nào.|tài sản/lợi thế quý giá.
+Teachers often ___ homework at the end of a lesson.|assign|absorb|assure|adjust|assign homework|Giáo viên thường giao bài tập về nhà vào cuối buổi học.|giao bài tập về nhà.
+Staff are available to ___ to visitors.|offer assistance|cause confusion|make assumptions|take action|offer assistance|Nhân viên luôn sẵn sàng hỗ trợ du khách.|đề nghị/cung cấp sự hỗ trợ.
+Do not ___ without checking the facts.|make an assumption|make an apology|make a bargain|make a donation|make an assumption|Đừng vội phỏng đoán mà chưa kiểm tra sự thật.|đưa ra giả định/phỏng đoán.
+The teacher tried to ___ students that the test was fair.|assure|assign|absorb|accomplish|assure students|Giáo viên cố gắng trấn an học sinh rằng bài kiểm tra rất công bằng.|trấn an/đảm bảo với ai rằng (assure sb that...).
+The team achieved an ___ result in the competition.|astonishing|adequate|awkward|affordable|astonishing result|Đội đã đạt được một kết quả đáng kinh ngạc trong cuộc thi.|kết quả đáng kinh ngạc.
+Regular training can improve your ___ ability.|athletic|abstract|ancient|casual|athletic ability|Tập luyện thường xuyên có thể cải thiện khả năng thể thao của bạn.|khả năng thể thao/thể chất.
+Please check the email ___ before opening the message.|attachment|assumption|accuracy|awareness|email attachment|Vui lòng kiểm tra tệp đính kèm email trước khi mở thư.|tệp đính kèm trong email.
+The students listened to an ___ recording twice.|audio|annual|abstract|athletic|audio recording|Học sinh đã nghe bản ghi âm hai lần.|bản ghi âm.
+The campaign aims to ___ awareness of road safety.|raise|delete|disturb|classify|raise awareness|Chiến dịch nhằm nâng cao nhận thức về an toàn giao thông.|nâng cao nhận thức (dùng raise awareness).
+I sometimes feel ___ when speaking in front of a large audience.|awkward|adequate|ambitious|beneficial|feel awkward|Đôi khi tôi cảm thấy ngượng ngùng khi nói trước đám đông lớn.|cảm thấy lúng túng/ngượng ngùng.
+All visitors must ___ while inside the building.|wear a badge|make a bid|take a blanket|light a candle|wear a badge|Tất cả khách tham quan phải đeo thẻ tên khi ở trong tòa nhà.|đeo thẻ/huy hiệu.
+A ___ includes a variety of healthy foods.|balanced diet|abstract idea|strong accent|large area|balanced diet|Một chế độ ăn uống cân bằng bao gồm nhiều loại thực phẩm lành mạnh.|chế độ ăn uống cân bằng.
+We went to see a ___ at the theatre.|ballet performance|football defender|comic collector|music database|ballet performance|Chúng tôi đã đi xem một buổi biểu diễn múa ba-lê tại nhà hát.|buổi biểu diễn ba-lê.
+The children learned how to ___ for the party.|blow up a balloon|chop a basket|crack a blanket|chase a candle|blow up a balloon|Lũ trẻ học cách thổi bóng bay cho bữa tiệc.|thổi bóng bay.
+There was ___ time to finish the task.|barely enough|broadly speaking|annually enough|completely alongside|barely enough|Chỉ vừa đủ thời gian để hoàn thành nhiệm vụ.|vừa đủ/hầu như không đủ.
+This jacket was a ___ because it was half price.|good bargain|strong bias|distant ancestor|compulsory subject|good bargain|Chiếc áo khoác này là một món hời vì được giảm nửa giá.|món hời/mua được giá rẻ.
+The old books are stored ___.|in the basement|on the arrow|by the accent|at the cliff|in the basement|Những cuốn sách cũ được cất giữ dưới tầng hầm.|ở dưới tầng hầm.
+Put the items in your ___ before going to the checkout.|shopping basket|sleeping blanket|audio clip|circuit board|shopping basket|Hãy bỏ các món đồ vào giỏ mua sắm trước khi ra quầy thanh toán.|giỏ mua sắm.
+He bought a new ___ for the game.|baseball bat|wooden candle|comic badge|carbon blanket|baseball bat|Anh ấy đã mua một cây gậy bóng chày mới cho trận đấu.|gậy đánh bóng chày.
+Exercise has a ___ on both body and mind.|beneficial effect|deadly blow|abstract asset|distant impact|beneficial effect|Tập thể dục có tác động có lợi đối với cả cơ thể và tinh thần.|tác động/hiệu quả có lợi (have a beneficial effect on).
+Would you mind if I ___ you?|sit beside|sit besides|sit alongside of|sit altogether|sit beside|Bạn có phiền nếu tôi ngồi bên cạnh bạn không?|ngồi bên cạnh (beside = bên cạnh; besides = ngoài ra).
+She studies two languages ___.|besides English|beside English|besides of English|alongside Englishly|besides English|Cô ấy học hai ngoại ngữ ngoài tiếng Anh.|ngoài tiếng Anh ra (besides + N = bên cạnh/ngoài ra).
+A good judge should avoid ___.|personal bias|personal bargain|personal basket|personal blanket|personal bias|Một thẩm phán giỏi nên tránh thiên kiến cá nhân.|thiên kiến/định kiến cá nhân.
+Several companies may ___ for the contract.|place a bid|make a blanket|take a badge|raise a balloon|place a bid|Một vài công ty có thể đấu thầu cho hợp đồng này.|đặt giá thầu/đấu thầu.
+Photosynthesis is a natural ___.|biological process|abstract artwork|annual event|casual meeting|biological process|Quang hợp là một quá trình sinh học tự nhiên.|quá trình sinh học.
+I put a ___ on the bed.|warm blanket|strong acid|large arrow|heavy basket|warm blanket|Tôi đặt một chiếc chăn ấm lên giường.|chiếc chăn ấm.
+Losing the final was ___ to the team.|a heavy blow|a warm candle|a large basket|a strong badge|a heavy blow|Thua trận chung kết là một cú sốc nặng nề đối với cả đội.|một đòn giáng/cú sốc nặng nề.
+Starting a business was a ___.|bold decision|dull blanket|distant ancestor|casual accident|bold decision|Khởi nghiệp là một quyết định táo bạo.|quyết định táo bạo.
+Positive feedback can ___.|boost confidence|delete confidence|disturb confidence|classify confidence|boost confidence|Phản hồi tích cực có thể giúp tăng sự tự tin.|tăng cường sự tự tin.
+The new campaign helped ___.|boost sales|chop sales|absorb sales|isolate sales|boost sales|Chiến dịch mới đã giúp thúc đẩy doanh số bán hàng.|thúc đẩy doanh số.
+With so much traffic, delays are ___.|bound to happen|barely to happen|annually to happen|fond to happen|bound to happen|Với lượng giao thông đông đúc như vậy, sự chậm trễ chắc chắn sẽ xảy ra.|chắc chắn sẽ xảy ra (be bound to + V).
+The garden is surrounded by a ___.|brick wall|carbon wall|audio wall|balloon wall|brick wall|Khu vườn được bao quanh bởi một bức tường gạch.|bức tường gạch.
+Could you ___ the main idea?|briefly explain|heavily explain|annually explain|desperately explain|briefly explain|Bạn có thể giải thích ngắn gọn ý chính được không?|giải thích ngắn gọn.
+The ___ announced the latest news.|radio broadcaster|radio ancestor|radio accountant|radio investor|radio broadcaster|Phát thanh viên đài phát thanh đã thông báo tin tức mới nhất.|phát thanh viên/đài phát thanh.
+___, most students prefer clear instructions.|Broadly speaking|Deeply speaking|Barely speaking|Firmly speaking|Broadly speaking|Nói chung, hầu hết học sinh đều thích hướng dẫn rõ ràng.|nói chung, nhìn chung.
+The update fixed a serious ___.|computer bug|computer blanket|computer balloon|computer cliff|computer bug|Bản cập nhật đã sửa một lỗi máy tính nghiêm trọng.|lỗi phần mềm/máy tính.
+They stayed in a small ___ in the mountains.|wooden cabin|wooden canal|wooden circuit|wooden clinic|wooden cabin|Họ ở trong một căn nhà gỗ nhỏ trên núi.|nhà gỗ nhỏ.
+A narrow bridge allows people to ___.|cross a canal|chase a canal|compose a canal|absorb a canal|cross a canal|Một cây cầu hẹp giúp mọi người băng qua kênh đào.|băng qua kênh đào.
+She used a match to ___.|light a candle|delete a candle|classify a candle|disturb a candle|light a candle|Cô ấy dùng diêm để thắp nến.|thắp một ngọn nến.
+Public transport can help reduce ___.|carbon emissions|carbon blankets|carbon accents|carbon arrows|carbon emissions|Giao thông công cộng có thể giúp giảm lượng khí thải carbon.|khí thải carbon.
+Tourists visited an ___ on the hill.|ancient castle|ancient clinic|ancient basket|ancient database|ancient castle|Du khách đã ghé thăm một lâu đài cổ trên đồi.|lâu đài cổ kính.
+The office allows employees to wear ___ on Fridays.|casual clothes|abstract clothes|compulsory clothes|biological clothes|casual clothes|Văn phòng cho phép nhân viên mặc trang phục thường ngày vào thứ Sáu.|trang phục thường ngày/thoải mái.
+The guides helped us safely ___.|explore a cave|assign a cave|delete a cave|classify a cave|explore a cave|Các hướng dẫn viên giúp chúng tôi khám phá hang động một cách an toàn.|khám phá hang động.
+There is no way to know with ___.|absolute certainty|absolute convenience|absolute creativity|absolute accommodation|absolute certainty|Không có cách nào để biết chắc chắn tuyệt đối.|sự chắc chắn tuyệt đối (with absolute certainty).
+You may need your ___ to register.|birth certificate|shopping certificate|audio certificate|annual certificate|birth certificate|Bạn có thể cần giấy khai sinh để đăng ký.|giấy khai sinh.
+Learning a new language can be a ___.|challenging task|charming blanket|compulsory accident|distant basket|challenging task|Học một ngôn ngữ mới có thể là một nhiệm vụ đầy thử thách.|nhiệm vụ đầy thử thách.
+The team hopes to ___ this season.|win a championship|make a championship|absorb a championship|delete a championship|win a championship|Đội hy vọng sẽ giành chức vô địch mùa giải này.|giành chức vô địch.
+We spent the weekend in a ___.|charming village|charming acid|charming circuit|charming database|charming village|Chúng tôi đã dành cuối tuần ở một ngôi làng duyên dáng.|ngôi làng duyên dáng/đẹp như tranh.
+She decided to ___ and study music.|chase a dream|chop a dream|delete a dream|classify a dream|chase a dream|Cô ấy quyết định theo đuổi ước mơ và học âm nhạc.|theo đuổi ước mơ.
+The child gave us a ___.|cheeky smile|deadly smile|abstract smile|compulsory smile|cheeky smile|Đứa trẻ trao cho chúng tôi một nụ cười tinh nghịch.|nụ cười tinh nghịch/lém lỉnh.
+The fans began to ___ when the team scored.|cheer loudly|chop loudly|absorb loudly|classify loudly|cheer loudly|Người hâm mộ bắt đầu reo hò lớn khi đội ghi bàn.|reo hò/cổ vũ lớn tiếng.
+Please ___ before adding them to the soup.|chop vegetables|delete vegetables|classify vegetables|assign vegetables|chop vegetables|Vui lòng cắt nhỏ rau củ trước khi cho vào súp.|thái/cắt nhỏ rau củ.
+Students built a simple ___ in science class.|electric circuit|electric blanket|electric balloon|electric basket|electric circuit|Học sinh đã lắp một mạch điện đơn giản trong giờ khoa học.|mạch điện.
+The lesson focused on an ___ in Egypt.|ancient civilization|ancient addiction|ancient accuracy|ancient assistance|ancient civilization|Bài học tập trung vào một nền văn minh cổ đại ở Ai Cập.|nền văn minh cổ đại.
+The teacher used an example to ___.|clarify the meaning|disturb the meaning|delete the meaning|chase the meaning|clarify the meaning|Giáo viên dùng ví dụ để làm rõ ý nghĩa.|làm rõ nghĩa.
+It is easier to ___ into groups.|classify information|compose information|chase information|chop information|classify information|Sẽ dễ dàng hơn nếu phân loại thông tin thành từng nhóm.|phân loại thông tin.
+A ___ rises above the sea.|steep cliff|steep blanket|steep basket|steep balloon|steep cliff|Một vách đá dốc dựng đứng nhô lên trên mặt biển.|vách đá dốc đứng.
+You can get basic medical advice at a ___.|local clinic|local castle|local cabin|local canal|local clinic|Bạn có thể nhận tư vấn y tế cơ bản tại phòng khám địa phương.|phòng khám địa phương.
+The teacher showed a short ___ in class.|video clip|video blanket|video basket|video cliff|video clip|Giáo viên chiếu một đoạn video ngắn trong lớp.|đoạn video ngắn.
+It was a ___ that we met again.|strange coincidence|strange accommodation|strange accuracy|strange agriculture|strange coincidence|Thật là một sự trùng hợp kỳ lạ khi chúng ta lại gặp nhau.|sự trùng hợp kỳ lạ.
+My uncle is a ___ and has thousands of stamps.|stamp collector|stamp commander|stamp accountant|stamp broadcaster|stamp collector|Chú tôi là người sưu tầm tem và có hàng nghìn con tem.|người sưu tầm tem.
+The island was once a small ___ of seabirds.|colony|corridor|corporation|curriculum|colony of seabirds|Hòn đảo từng là một đàn/quần thể chim biển nhỏ.|bầy/quần thể (động vật, chim biển).
+The children created a ___ for the poster.|colorful design|deadly design|compulsory design|distant design|colorful design|Lũ trẻ đã tạo ra một thiết kế đầy màu sắc cho tấm áp phích.|thiết kế đầy màu sắc.
+He borrowed a ___ from the library.|comic book|acid book|carbon book|circuit book|comic book|Cậu ấy mượn một cuốn truyện tranh từ thư viện.|sách truyện tranh.
+The ___ gave instructions to the soldiers.|army commander|army collector|army analyst|army accountant|army commander|Vị chỉ huy quân đội đã ra lệnh cho các binh sĩ.|chỉ huy quân đội.
+The report is based on a ___ of two schools.|comparative study|casual study|biological study|compulsory study|comparative study|Báo cáo dựa trên một nghiên cứu so sánh giữa hai trường học.|nghiên cứu so sánh.
+The ___ of the course requires regular attendance.|successful completion|successful confusion|successful addiction|successful assumption|successful completion|Việc hoàn thành tốt khóa học đòi hỏi đi học đều đặn.|sự hoàn thành thành công.
+She learned to ___ on the piano.|compose a song|classify a song|disturb a song|delete a song|compose a song|Cô ấy học cách sáng tác một bài hát trên đàn piano.|sáng tác một bài hát.
+The concert featured music by a famous ___.|composer|consultant|collector|commander|famous composer|Buổi hòa nhạc trình diễn âm nhạc của một nhà soạn nhạc nổi tiếng.|nhà soạn nhạc nổi tiếng.
+Water is a common chemical ___.|compound|corridor|colony|convention|chemical compound|Nước là một hợp chất hóa học phổ biến.|hợp chất hóa học.
+This book provides a ___ to grammar.|comprehensive guide|distant guide|deadly guide|awkward guide|comprehensive guide|Cuốn sách này cung cấp một tài liệu hướng dẫn toàn diện về ngữ pháp.|hướng dẫn toàn diện/đầy đủ.
+The course will ___ several parts.|comprise|disturb|distract|confess|comprise several parts|Khóa học sẽ bao gồm nhiều phần.|bao gồm (comprise + N, không dùng of ở thể chủ động).
+English is a ___ at this school.|compulsory subject|casual subject|distant subject|abstract subject|compulsory subject|Tiếng Anh là một môn học bắt buộc ở trường này.|môn học bắt buộc.
+The police need ___ before making a conclusion.|concrete evidence|casual evidence|colorful evidence|distant evidence|concrete evidence|Cảnh sát cần bằng chứng cụ thể trước khi đưa ra kết luận.|bằng chứng cụ thể/xác thực.
+They used ___ to construct the bridge.|concrete|comic|carbon|fabric|used concrete|Họ đã sử dụng bê tông để xây dựng cây cầu.|bê tông (vật liệu xây dựng).
+It is better to ___ than to hide it.|confess a mistake|compose a mistake|absorb a mistake|assign a mistake|confess a mistake|Thừa nhận lỗi lầm vẫn tốt hơn là che giấu nó.|thừa nhận một sai lầm.
+Unclear instructions may ___.|cause confusion|boost confusion|accomplish confusion|fulfill confusion|cause confusion|Hướng dẫn không rõ ràng có thể gây nhầm lẫn.|gây ra sự nhầm lẫn/bối rối.
+The road was closed; ___, we took another route.|consequently|annually|literally|adequately|consequently|Con đường bị đóng; do đó, chúng tôi đã đi tuyến đường khác.|do đó, kết quả là (trạng từ nối chỉ kết quả).
+The park supports ___.|wildlife conservation|wildlife addiction|wildlife accuracy|wildlife convenience|wildlife conservation|Công viên hỗ trợ công tác bảo tồn động vật hoang dã.|bảo tồn động vật hoang dã.
+The students have made ___ this term.|considerable progress|considerable blanket|considerable basket|considerable balloon|considerable progress|Học sinh đã đạt được tiến bộ đáng kể trong học kỳ này.|tiến bộ đáng kể (make considerable progress).
+Prices may ___ during the holiday season.|increase considerably|delete considerably|classify considerably|confess considerably|increase considerably|Giá cả có thể tăng đáng kể vào mùa lễ.|tăng đáng kể.
+You need to ___ to improve your skills.|work consistently|work accidentally|work awkwardly|work annually|work consistently|Bạn cần làm việc đều đặn/kiên trì để cải thiện kỹ năng.|làm việc đều đặn, nhất quán.
+He read an article about a ___.|conspiracy theory|accommodation theory|agriculture theory|blanket theory|conspiracy theory|Anh ấy đọc một bài báo về một thuyết âm mưu.|thuyết âm mưu.
+If the symptoms continue, you should ___.|consult a doctor|compose a doctor|assign a doctor|classify a doctor|consult a doctor|Nếu các triệu chứng tiếp diễn, bạn nên hỏi ý kiến bác sĩ.|tham khảo ý kiến/đi khám bác sĩ.
+The company hired a ___ to improve its services.|business consultant|business ancestor|business broadcaster|business collector|business consultant|Công ty đã thuê một chuyên gia tư vấn kinh doanh để cải thiện dịch vụ.|chuyên gia tư vấn kinh doanh.
+Turning off unused lights reduces ___.|energy consumption|energy accommodation|energy confusion|energy attachment|energy consumption|Tắt đèn khi không sử dụng giúp giảm tiêu thụ năng lượng.|sự tiêu thụ năng lượng.
+School uniforms remain a ___ in some places.|controversial issue|casual issue|colorful issue|distant issue|controversial issue|Đồng phục học sinh vẫn là một vấn đề gây tranh cãi ở một số nơi.|vấn đề gây tranh cãi.
+The decision is likely to ___.|cause controversy|absorb controversy|delete controversy|classify controversy|cause controversy|Quyết định này có khả năng gây ra tranh cãi.|gây ra tranh cãi.
+The app was designed ___.|for convenience|for accuracy|for addiction|for darkness|for convenience|Ứng dụng được thiết kế để mang lại sự tiện lợi.|vì sự tiện lợi.
+The delegates attended an ___.|international convention|international blanket|international basket|international candle|international convention|Các đại biểu đã tham dự một hội nghị quốc tế.|hội nghị/công ước quốc tế.
+Some teachers still use a ___ of teaching.|conventional method|abstract method|athletic method|biological method|conventional method|Một số giáo viên vẫn sử dụng phương pháp giảng dạy truyền thống.|phương pháp truyền thống/thông thường.
+Images can help ___ clearly.|convey a message|delete a message|disturb a message|classify a message|convey a message|Hình ảnh có thể giúp truyền tải thông điệp một cách rõ ràng.|truyền tải thông điệp.
+She gave a ___ in support of her idea.|convincing argument|awkward argument|dull argument|distant argument|convincing argument|Cô ấy đã đưa ra một lập luận thuyết phục để bảo vệ ý tưởng của mình.|lập luận thuyết phục.
+Exercise can help people ___.|cope with stress|compose with stress|classify with stress|chase with stress|cope with stress|Tập thể dục có thể giúp mọi người đối phó với căng thẳng.|đối phó/vượt qua căng thẳng.
+He works for a multinational ___.|corporation|coincidence|civilization|curriculum|multinational corporation|Anh ấy làm việc cho một tập đoàn đa quốc gia.|tập đoàn đa quốc gia.
+The classrooms are at the end of a ___.|long corridor|long cliff|long cabin|long clinic|long corridor|Các phòng học nằm ở cuối một hành lang dài.|hành lang dài.
+Ask for directions at the ___.|information counter|information blanket|information balloon|information candle|information counter|Hãy hỏi đường tại quầy thông tin.|quầy thông tin.
+The event received extensive ___.|media coverage|media addiction|media accuracy|media accommodation|media coverage|Sự kiện nhận được sự đưa tin rộng rãi của truyền thông.|sự đưa tin của báo chí/truyền thông.
+The actor wore a ___ in the film.|cowboy hat|cowboy basket|cowboy blanket|cowboy badge|cowboy hat|Nam diễn viên đội một chiếc mũ cao bồi trong bộ phim.|mũ cao bồi.
+Could you ___ to let in some fresh air?|crack a window|compose a window|classify a window|absorb a window|crack a window|Bạn có thể hé mở cửa sổ một chút cho thoáng khí được không?|hé mở cửa sổ.
+There is ___ in the glass.|a small crack|a small cue|a small colony|a small curriculum|a small crack|Có một vết nứt nhỏ trên tấm kính.|một vết nứt nhỏ.
+The workshop helps children develop their ___.|craft skills|craft blankets|craft accents|craft corridors|craft skills|Buổi hội thảo giúp trẻ phát triển kỹ năng thủ công.|kỹ năng làm đồ thủ công.
+Group projects can encourage ___.|creative thinking|creative darkness|creative addiction|creative drought|creative thinking|Các dự án nhóm có thể khuyến khích tư duy sáng tạo.|tư duy sáng tạo.
+Students should learn to ___ about online information.|think critically|think annually|think adequately|think accidentally|think critically|Học sinh nên học cách tư duy phản biện về thông tin trên mạng.|tư duy phản biện.
+They plan to ___ around the islands.|take a cruise|make a cruise|do a cruise|give a cruise|take a cruise|Họ dự định đi du ngoạn bằng du thuyền quanh các hòn đảo.|đi du lịch bằng du thuyền (dùng take a cruise).
+We watched the boat ___.|cruise along the coast|chop along the coast|classify along the coast|absorb along the coast|cruise along the coast|Chúng tôi ngắm con thuyền lướt dọc theo bờ biển.|du ngoạn/lướt dọc bờ biển.
+The director will ___ when the actors should enter.|give a cue|make a cue|do a cue|take a cue|give a cue|Đạo diễn sẽ ra hiệu khi nào các diễn viên cần bước vào.|ra hiệu/đưa tín hiệu.
+She has always been ___.|curious about science|convenient about science|compulsory about science|distant about science|curious about science|Cô ấy luôn tò mò về khoa học.|tò mò về điều gì (curious about).
+The new subject has been added to the ___.|school curriculum|school corridor|school colony|school circuit|school curriculum|Môn học mới đã được thêm vào chương trình giảng dạy của trường.|chương trình học/giảng dạy ở trường.
+The children wanted to play with the ___.|cute puppy|cute acid|cute carbon|cute circuit|cute puppy|Lũ trẻ muốn chơi đùa với chú cún con dễ thương.|chú cún dễ thương.
+Milk, cheese and yoghurt are ___.|dairy products|dairy accents|dairy arrows|dairy badges|dairy products|Sữa, phô mai và sữa chua là các sản phẩm từ sữa.|các sản phẩm từ sữa/chế phẩm sữa.
+You should ___ questions when you are unsure.|dare to ask|dare to delete|dare to classify|dare to absorb|dare to ask|Bạn nên mạnh dạn đặt câu hỏi khi chưa chắc chắn.|dám hỏi (dare to V).
+The room was in ___ after the lights went out.|complete darkness|complete accuracy|complete convenience|complete assistance|complete darkness|Căn phòng chìm trong bóng tối hoàn toàn sau khi đèn tắt.|bóng tối hoàn toàn.
+The library has an ___ of academic articles.|online database|online blanket|online balloon|online basket|online database|Thư viện có một cơ sở dữ liệu trực tuyến gồm các bài báo học thuật.|cơ sở dữ liệu trực tuyến.
+The team worked late to ___.|meet a deadline|make a deadline|do a deadline|give a deadline|meet a deadline|Cả nhóm làm việc muộn để kịp thời hạn.|kịp hạn chót (dùng meet a deadline).
+The documentary explains how a ___ can spread.|deadly disease|deadly bargain|deadly basket|deadly artwork|deadly disease|Bộ phim tài liệu giải thích cách một căn bệnh chết người có thể lây lan.|căn bệnh chết người/nguy hiểm đến tính mạng.
+My father spoke to a local ___.|car dealer|car defender|car collector|car analyst|car dealer|Bố tôi đã nói chuyện với một đại lý bán ô tô địa phương.|đại lý/người buôn bán ô tô.
+Passengers enjoyed the view from the ___.|upper deck|upper clinic|upper basement|upper corridor|upper deck|Hành khách tận hưởng khung cảnh từ boong tàu trên.|boong tàu tầng trên.
+The team needs a strong ___ in the next match.|defender|founder|applicant|composer|strong defender|Đội bóng cần một hậu vệ vững chắc trong trận đấu tới.|hậu vệ mạnh/vững chắc.
+Remember to ___ you no longer need.|delete files|compose files|chase files|absorb files|delete files|Hãy nhớ xóa những tệp tin bạn không còn cần nữa.|xóa tệp tin.
+I was ___ that you passed the exam.|delighted to hear|disturbed to hear|discouraged to hear|distracted to hear|delighted to hear|Tôi rất vui mừng khi nghe tin bạn đã đỗ kỳ thi.|rất vui mừng khi nghe tin (delighted to hear).
+Free elections are important in a ___.|democratic society|biological society|abstract society|casual society|democratic society|Bầu cử tự do rất quan trọng trong một xã hội dân chủ.|xã hội dân chủ.
+Voting is part of the ___.|democratic process|deadly process|colorful process|awkward process|democratic process|Bỏ phiếu là một phần của tiến trình dân chủ.|tiến trình dân chủ.
+The teacher gave a ___ of the experiment.|live demonstration|live accommodation|live consumption|live assumption|live demonstration|Giáo viên đã trình diễn trực tiếp thí nghiệm.|buổi trình diễn/minh họa trực tiếp.
+The train will ___ platform three.|depart from|derive from|differ from|distract from|depart from|Chuyến tàu sẽ khởi hành từ sân ga số ba.|khởi hành từ đâu (depart from).
+Some people are ___ their phones.|heavily dependent on|annually dependent on|briefly dependent on|accurately dependent on|heavily dependent on|Một số người phụ thuộc nặng nề vào điện thoại của họ.|phụ thuộc nặng nề vào (heavily dependent on).
+You need to ___ to reserve the room.|pay a deposit|make a deposit to|do a deposit|take a deposit|pay a deposit|Bạn cần trả tiền đặt cọc để giữ phòng.|trả tiền đặt cọc.
+You can ___ into your bank account.|deposit money|compose money|classify money|disturb money|deposit money|Bạn có thể gửi tiền vào tài khoản ngân hàng của mình.|nạp/gửi tiền vào tài khoản.
+The country faced a serious ___.|economic depression|economic animation|economic attachment|economic accuracy|economic depression|Đất nước phải đối mặt với một cuộc suy thoái kinh tế nghiêm trọng.|suy thoái/khủng hoảng kinh tế.
+Many English words ___ Latin.|derive from|disturb from|delete from|distract from|derive from|Nhiều từ tiếng Anh bắt nguồn từ tiếng Latinh.|bắt nguồn/có nguồn gốc từ (derive from).
+The village ___ clean drinking water.|desperately needs|annually needs|accurately needs|briefly needs|desperately needs|Ngôi làng đang vô cùng cần nước uống sạch.|vô cùng/rất cấp thiết cần.
+The report warns about ___.|environmental destruction|environmental accuracy|environmental convenience|environmental accommodation|environmental destruction|Báo cáo cảnh báo về tình trạng tàn phá môi trường.|sự tàn phá môi trường.
+Successful learners ___ when tasks become difficult.|show determination|make determination|do determination|take determination|show determination|Người học thành công luôn thể hiện sự quyết tâm khi gặp nhiệm vụ khó.|thể hiện sự quyết tâm.
+You should ___ practising pronunciation.|devote time to|devote time for|devote time with|devote time on|devote time to|Bạn nên dành thời gian cho việc luyện phát âm.|dành thời gian cho (devote time to + V-ing/N).
+My opinion may ___ yours.|differ from|disturb from|derive from|distract from|differ from|Ý kiến của tôi có thể khác với ý kiến của bạn.|khác với (differ from).
+The school provides support for students with a ___.|learning disability|learning donation|learning bargain|learning certainty|learning disability|Nhà trường hỗ trợ các học sinh gặp chứng khó khăn trong học tập.|khuyết tật/khó khăn về học tập.
+Public buildings should be accessible to ___.|people with disabilities|people with disagreements|people with disappointments|people with assumptions|people with disabilities|Các tòa nhà công cộng nên dễ tiếp cận đối với người khuyết tật.|người khuyết tật.
+It is possible to ___ politely.|express disagreement|compose disagreement|absorb disagreement|classify disagreement|express disagreement|Ta hoàn toàn có thể bày tỏ sự bất đồng một cách lịch sự.|bày tỏ sự không đồng tình.
+The cancellation may ___ among fans.|cause disappointment|boost disappointment|accomplish disappointment|fulfill disappointment|cause disappointment|Việc hủy bỏ có thể gây thất vọng cho người hâm mộ.|gây ra sự thất vọng.
+Students may ___ if they do not reach their goals.|feel disappointed|feel beneficial|feel compulsory|feel adequate|feel disappointed|Học sinh có thể cảm thấy thất vọng nếu không đạt được mục tiêu.|cảm thấy thất vọng.
+Bad weather should not ___ trying again.|discourage someone from|accomplish someone from|assure someone from|absorb someone from|discourage someone from|Thời tiết xấu không nên làm ai đó nản lòng mà từ bỏ việc thử lại.|làm ai nản lòng/ngăn cản ai làm gì (discourage sb from V-ing).
+A doctor can help diagnose a ___.|sleeping disorder|sleeping asset|sleeping artwork|sleeping bargain|sleeping disorder|Bác sĩ có thể giúp chẩn đoán chứng rối loạn giấc ngủ.|rối loạn giấc ngủ.
+We visited some ___ during the holiday.|distant relatives|distant blankets|distant accents|distant baskets|distant relatives|Chúng tôi đã đi thăm một vài người họ hàng xa trong kỳ nghỉ.|họ hàng xa.
+There is a ___ between the two methods.|distinct difference|distinct convenience|distinct assistance|distinct accommodation|distinct difference|Có một sự khác biệt rõ rệt giữa hai phương pháp.|sự khác biệt rõ rệt.
+Can you ___ fact and opinion?|distinguish between|disturb between|distract between|differ between|distinguish between|Bạn có thể phân biệt giữa sự thật và quan điểm không?|phân biệt giữa A và B (distinguish between A and B).
+Loud noise can ___ from the lesson.|distract attention|absorb attention|accomplish attention|assure attention|distract attention|Tiếng ồn lớn có thể làm phân tán sự chú ý khỏi bài học.|làm xao nhãng/phân tán sự chú ý.
+Please do not ___ in the library.|disturb the peace|compose the peace|classify the peace|chase the peace|disturb the peace|Xin đừng làm mất trật tự yên tĩnh trong thư viện.|làm rối loạn/phá vỡ sự yên tĩnh.
+We hope to ___ when we visit the island.|go diving|make diving|do diving|take diving|go diving|Chúng tôi hy vọng sẽ đi lặn biển khi ghé thăm hòn đảo.|đi lặn (dùng go + V-ing cho hoạt động giải trí).
+The city is home to people from ___.|diverse cultures|diverse accents|diverse deadlines|diverse blankets|diverse cultures|Thành phố là nơi sinh sống của người dân từ nhiều nền văn hóa đa dạng.|các nền văn hóa đa dạng.
+Schools can help students appreciate ___.|cultural diversity|cultural addiction|cultural accuracy|cultural accommodation|cultural diversity|Nhà trường có thể giúp học sinh trân trọng sự đa dạng văn hóa.|sự đa dạng văn hóa.
+The couple decided to ___.|get a divorce|make a divorce|do a divorce|take a divorce|get a divorce|Cặp đôi đã quyết định ly hôn.|ly hôn (dùng get a divorce).
+The company has a ___ in the market.|dominant position|dominant blanket|dominant basket|dominant arrow|dominant position|Công ty giữ vị thế thống lĩnh trên thị trường.|vị thế thống lĩnh/áp đảo.
+Many people chose to ___ to the charity.|make a donation|do a donation|take a donation|give a donation to make|make a donation|Nhiều người đã chọn quyên góp cho tổ chức từ thiện.|quyên góp (dùng make a donation).
+Children can ___ to complete the picture.|connect the dots|absorb the dots|compose the dots|classify the dots|connect the dots|Trẻ nhỏ có thể nối các dấu chấm để hoàn thành bức tranh.|nối các dấu chấm (nghĩa bóng: xâu chuỗi sự việc).
+Temperatures may ___ during the afternoon.|rise dramatically|delete dramatically|classify dramatically|confess dramatically|rise dramatically|Nhiệt độ có thể tăng mạnh vào buổi chiều.|tăng mạnh/đáng kể.
+The region experienced a ___ last year.|severe drought|severe blanket|severe basket|severe badge|severe drought|Khu vực này đã trải qua một đợt hạn hán nghiêm trọng vào năm ngoái.|hạn hán nghiêm trọng.
+The lecture felt ___ without examples.|boring and dull|bold and beneficial|adequate and accurate|diverse and dynamic|boring and dull|Bài giảng trở nên nhàm chán và tẻ nhạt khi thiếu ví dụ.|nhàm chán và tẻ nhạt.
+Factories must not ___ into rivers.|dump waste|absorb waste|classify waste|compose waste|dump waste|Các nhà máy không được xả thải ra sông.|xả/đổ rác thải.
+The video is only of a ___.|short duration|short accuracy|short awareness|short assistance|short duration|Đoạn video này chỉ có thời lượng ngắn.|thời lượng ngắn.
+Employees learn quickly in a ___.|dynamic environment|deadly environment|dull environment|distant environment|dynamic environment|Nhân viên học hỏi nhanh chóng trong một môi trường năng động.|môi trường năng động.
+The new students are ___.|eager to learn|eager to delete|eager to disturb|eager to classify|eager to learn|Các học sinh mới rất ham học hỏi.|háo hức/ham học hỏi (eager to V).
+She decided to ___ at university.|study economics|make economics|do economics|take economics|study economics|Cô ấy quyết định theo học ngành kinh tế học ở đại học.|học ngành kinh tế học.
+A ___ explained the recent changes in prices.|leading economist|leading accountant|leading composer|leading collector|leading economist|Một nhà kinh tế học hàng đầu đã giải thích những biến động giá gần đây.|nhà kinh tế học hàng đầu.
+The ___ checked the article before publication.|editorial team|athletic team|biological team|casual team|editorial team|Đội ngũ biên tập đã kiểm tra bài viết trước khi xuất bản.|đội ngũ/ban biên tập.
+A clear plan helps people ___.|work efficiently|work accidentally|work desperately|work awkwardly|work efficiently|Một kế hoạch rõ ràng giúp mọi người làm việc hiệu quả.|làm việc hiệu quả/năng suất.
+The ___ connects the upper and lower arm.|elbow joint|elbow blanket|elbow basket|elbow badge|elbow joint|Khớp khuỷu tay nối phần cánh tay trên và cẳng tay dưới.|khớp khuỷu tay.
+The shop sells phones and other ___.|consumer electronics|consumer artwork|consumer agriculture|consumer accommodation|consumer electronics|Cửa hàng bán điện thoại và các thiết bị điện tử tiêu dùng khác.|đồ điện tử tiêu dùng.
+The building is known for its ___.|elegant design|deadly design|awkward design|compulsory design|elegant design|Tòa nhà nổi tiếng với thiết kế thanh lịch.|thiết kế thanh lịch/tinh tế.
+My niece goes to an ___.|elementary school|elegant school|abstract school|athletic school|elementary school|Cháu gái tôi đang học tại một trường tiểu học.|trường tiểu học.
+Proofreading can help ___ from your writing.|eliminate errors|accomplish errors|absorb errors|assign errors|eliminate errors|Đọc soát lỗi có thể giúp loại bỏ các sai sót trong bài viết của bạn.|loại bỏ lỗi sai.
+Successful organisations must ___.|embrace change|delete change|disturb change|classify change|embrace change|Các tổ chức thành công phải biết đón nhận sự thay đổi.|đón nhận sự thay đổi.
+The city wants to reduce ___.|carbon emissions|carbon accents|carbon arrows|carbon blankets|carbon emissions|Thành phố muốn cắt giảm lượng khí thải carbon.|lượng khí thải carbon.
+Friends can ___ each other during difficult times.|emotionally support|emotionally delete|emotionally classify|emotionally assign|emotionally support|Bạn bè có thể hỗ trợ tinh thần cho nhau trong những lúc khó khăn.|hỗ trợ về mặt tinh thần/cảm xúc.
+The lesson focused on the Roman ___.|ancient empire|ancient asset|ancient addiction|ancient accuracy|ancient empire|Bài học tập trung vào đế chế cổ đại La Mã.|đế chế cổ đại.
+The school trip was an ___ for everyone.|enjoyable experience|enjoyable deadline|enjoyable assumption|enjoyable confusion|enjoyable experience|Chuyến dã ngoại của trường là một trải nghiệm thú vị đối với mọi người.|trải nghiệm thú vị/đáng nhớ.
+We watched an ___ after dinner.|entertaining programme|entertaining deadline|entertaining addiction|entertaining accuracy|entertaining programme|Chúng tôi đã xem một chương trình giải trí sau bữa tối.|chương trình giải trí hấp dẫn.
+The speaker is a ___ who started a small business.|successful entrepreneur|successful ancestor|successful accountant|successful commander|successful entrepreneur|Diễn giả là một doanh nhân thành đạt từng khởi nghiệp từ mô hình nhỏ.|doanh nhân/người khởi nghiệp thành công.
+Please ___ before posting the letter.|seal an envelope|chop an envelope|delete an envelope|classify an envelope|seal an envelope|Vui lòng dán kín phong bì trước khi gửi thư.|dán kín phong bì.
+The school plans to ___ with new computers.|equip a classroom|absorb a classroom|disturb a classroom|confess a classroom|equip a classroom|Nhà trường dự định trang bị máy tính mới cho lớp học.|trang bị cho phòng học (equip ... with).
+The two qualifications are ___ in level.|roughly equivalent|roughly accidental|roughly awkward|roughly distant|roughly equivalent|Hai bằng cấp này có trình độ gần tương đương nhau.|gần như tương đương.
+The invention marked ___ in communication.|a new era|a new acid|a new accent|a new basket|a new era|Phát minh này đánh dấu một kỷ nguyên mới trong lĩnh vực truyền thông.|một kỷ nguyên mới.
+The ___ after several days of activity.|volcano erupted|volcano deleted|volcano classified|volcano composed|volcano erupted|Ngọn núi lửa đã phun trào sau nhiều ngày hoạt động.|núi lửa phun trào.
+The two ideas are ___.|essentially the same|essentially the different|essentially the distant|essentially the awkward|essentially the same|Hai ý tưởng này về cơ bản là giống nhau.|về cơ bản là giống nhau.
+All staff must follow high ___.|ethical standards|ethical blankets|ethical balloons|ethical baskets|ethical standards|Tất cả nhân viên phải tuân thủ các tiêu chuẩn đạo đức cao.|các tiêu chuẩn đạo đức.
+The museum explores the history of each ___.|ethnic group|ethnic blanket|ethnic basket|ethnic arrow|ethnic group|Bảo tàng tìm hiểu lịch sử của từng nhóm dân tộc.|nhóm dân tộc.
+The programme needs ___ to measure its success.|regular evaluation|regular addiction|regular artwork|regular accommodation|regular evaluation|Chương trình cần được đánh giá định kỳ để đo lường mức độ thành công.|đánh giá thường xuyên/định kỳ.
+The benefits are ___ in the results.|clearly evident|clearly distant|clearly awkward|clearly compulsory|clearly evident|Những lợi ích thể hiện rõ ràng trong kết quả.|rõ ràng, hiển nhiên.
+Students discussed ___ in biology class.|the theory of evolution|the theory of accommodation|the theory of accuracy|the theory of convenience|the theory of evolution|Học sinh đã thảo luận về thuyết tiến hóa trong giờ sinh học.|thuyết tiến hóa.
+Languages ___ as societies change.|evolve over time|delete over time|classify over time|disturb over time|evolve over time|Ngôn ngữ phát triển theo thời gian khi xã hội thay đổi.|tiến hóa/phát triển theo thời gian.
+The results managed to ___.|exceed expectations|delete expectations|absorb expectations|disturb expectations|exceed expectations|Kết quả đã vượt ngoài mong đợi.|vượt quá kỳ vọng/mong đợi.
+Everyone agreed, ___.|with one exception|with one accommodation|with one addiction|with one accuracy|with one exception|Mọi người đều đồng ý, chỉ trừ một ngoại lệ.|với một ngoại lệ duy nhất.
+___ of social media may affect concentration.|Excessive use|Adequate use|Annual use|Casual use|Excessive use|Việc sử dụng mạng xã hội quá mức có thể ảnh hưởng đến sự tập trung.|việc sử dụng quá mức.
+The rules should not ___ the activity unfairly.|exclude someone from|absorb someone from|assure someone from|accomplish someone from|exclude someone from|Các quy định không nên loại trừ ai khỏi hoạt động một cách bất công.|loại trừ ai khỏi việc gì (exclude sb from).
+The documentary features ___ from tropical regions.|exotic animals|abstract animals|compulsory animals|distant animals|exotic animals|Bộ phim tài liệu giới thiệu các loài động vật ngoại lai/kỳ lạ từ vùng nhiệt đới.|động vật kỳ lạ/ngoại lai.
+The company is planning ___ into new markets.|business expansion|business accuracy|business addiction|business awareness|business expansion|Công ty đang lên kế hoạch mở rộng kinh doanh sang các thị trường mới.|mở rộng kinh doanh.
+The team joined a ___ to the Arctic.|scientific expedition|scientific accommodation|scientific assumption|scientific addiction|scientific expedition|Cả nhóm tham gia một chuyến thám hiểm khoa học tới Bắc Cực.|chuyến thám hiểm khoa học.
+The project requires ___.|technical expertise|technical blanket|technical balloon|technical basket|technical expertise|Dự án đòi hỏi chuyên môn kỹ thuật.|kiến thức chuyên môn về kỹ thuật.
+Countries should not ___ irresponsibly.|exploit natural resources|delete natural resources|classify natural resources|disturb natural resources|exploit natural resources|Các quốc gia không nên khai thác tài nguyên thiên nhiên một cách vô trách nhiệm.|khai thác tài nguyên thiên nhiên.
+The young actor received a lot of ___.|media exposure|media accuracy|media addiction|media accommodation|media exposure|Nam diễn viên trẻ nhận được rất nhiều sự chú ý từ giới truyền thông.|sự xuất hiện/tiếp xúc trên truyền thông.
+The teacher gave us an ___ to finish the task.|extension of time|extension of accuracy|extension of awareness|extension of assistance|extension of time|Giáo viên đã cho chúng tôi gia hạn thời gian để hoàn thành bài.|gia hạn thời gian.
+The report is based on ___.|extensive research|extensive confusion|extensive addiction|extensive assumption|extensive research|Báo cáo dựa trên quá trình nghiên cứu sâu rộng.|nghiên cứu sâu rộng/quy mô lớn.
+The students had to ___ before writing the report.|research extensively|research accidentally|research awkwardly|research annually|research extensively|Học sinh phải nghiên cứu sâu rộng trước khi viết báo cáo.|nghiên cứu kỹ lưỡng/sâu rộng.
+Readers should ___ from the text.|extract information|delete information|disturb information|classify information|extract information|Người đọc nên trích xuất thông tin từ văn bản.|trích xuất thông tin.
+This shirt is made from soft ___.|cotton fabric|cotton circuit|cotton corridor|cotton colony|cotton fabric|Chiếc áo sơ mi này được làm từ vải cotton mềm mại.|vải bông/vải cotton.
+The hotel room has a ___ of the sea.|fabulous view|fabulous deadline|fabulous addiction|fabulous assumption|fabulous view|Phòng khách sạn có tầm nhìn tuyệt đẹp ra biển.|khung cảnh/tầm nhìn tuyệt vời.
+She works in the science ___.|faculty|fraction|fragment|framework|science faculty|Cô ấy làm việc tại khoa khoa học.|khoa khoa học (trong trường đại học).
+It was a ___, but he learned a lot.|failed attempt|failed bargain|failed basket|failed blanket|failed attempt|Đó là một nỗ lực thất bại, nhưng anh ấy đã học được rất nhiều.|nỗ lực bất thành/thất bại.
+The website was created using a ___.|fake identity|fake accommodation|fake accuracy|fake assistance|fake identity|Trang web được tạo ra bằng một danh tính giả.|danh tính giả mạo.
+The singer began to ___ at a young age.|achieve fame|achieve fabric|achieve fare|achieve forum|achieve fame|Ca sĩ ấy bắt đầu đạt được danh tiếng từ khi còn rất trẻ.|đạt được danh tiếng.
+He is reading a ___ about a magical world.|fantasy novel|fantasy deadline|fantasy deposit|fantasy corridor|fantasy novel|Cậu ấy đang đọc một cuốn tiểu thuyết giả tưởng về thế giới phép thuật.|tiểu thuyết kỳ ảo/giả tưởng.
+The ___ has increased this year.|bus fare|bus fame|bus fabric|bus fraction|bus fare|Giá vé xe buýt đã tăng trong năm nay.|tiền vé xe buýt.
+All recruits must complete ___.|firefighter training|firefighter accommodation|firefighter addiction|firefighter accuracy|firefighter training|Tất cả tân binh phải hoàn thành khóa huấn luyện lính cứu hỏa.|huấn luyện lính cứu hỏa.
+The town organised a ___ on New Year's Eve.|firework display|firework database|firework corridor|firework framework|firework display|Thị trấn tổ chức màn bắn pháo hoa vào đêm giao thừa.|màn trình diễn pháo hoa.
+The manager made a ___ after considering the facts.|firm decision|firm blanket|firm basket|firm balloon|firm decision|Người quản lý đã đưa ra quyết định dứt khoát sau khi xem xét các sự việc.|quyết định kiên quyết/dứt khoát.
+You should ___ when you believe your decision is right.|stand firm|stand fabulous|stand furious|stand fond|stand firm|Bạn nên giữ vững lập trường khi tin rằng quyết định của mình đúng.|giữ vững lập trường/kiên định.
+The soup has a ___ because of the herbs.|rich flavour|rich forecast|rich framework|rich fraction|rich flavour|Món súp có hương vị đậm đà nhờ các loại thảo mộc.|hương vị đậm đà.
+My grandfather is ___ classical music.|fond of|fond with|fond at|fond for|fond of|Ông tôi rất thích nhạc cổ điển.|yêu thích cái gì (be fond of).
+Try not to ___ by speaking without thinking.|make a fool of yourself|make a forecast of yourself|make a framework of yourself|make a fraction of yourself|make a fool of yourself|Đừng tự biến mình thành trò cười bằng cách nói mà không suy nghĩ.|tự làm trò cười cho thiên hạ.
+The rules ___ use phones during the exam.|forbid students to|forbid students for|forbid students with|forbid students at|forbid students to|Nội quy cấm học sinh sử dụng điện thoại trong kỳ thi.|cấm ai làm gì (forbid sb to V).
+I checked the ___ before planning the trip.|weather forecast|weather foundation|weather founder|weather fraction|weather forecast|Tôi đã xem dự báo thời tiết trước khi lên kế hoạch cho chuyến đi.|dự báo thời tiết.
+Experts try to ___ for the coming year.|forecast demand|forecast a blanket|forecast an accent|forecast a basket|forecast demand|Các chuyên gia cố gắng dự báo nhu cầu cho năm tới.|dự báo nhu cầu.
+Please save the document in the correct ___.|file format|file founder|file fame|file fraction|file format|Vui lòng lưu tài liệu đúng định dạng tệp.|định dạng tệp tin.
+The guide explained how the ___ was created.|rock formation|rock forum|rock fare|rock faculty|rock formation|Hướng dẫn viên giải thích cách khối đá tự nhiên này được hình thành.|sự hình thành đá/khối đá tự nhiên.
+The building was ___ the City Hall.|formerly known as|formerly fond of|formerly eager to|formerly bound to|formerly known as|Tòa nhà này trước đây từng được gọi là Tòa thị chính.|trước đây được biết đến với tên là.
+We were ___ to find a table.|fortunate enough|furious enough|frequent enough|fundamental enough|fortunate enough|Chúng tôi đủ may mắn để tìm được một bàn trống.|đủ may mắn (fortunate enough to V).
+Students shared ideas on an ___.|online forum|online fossil|online fraction|online faculty|online forum|Học sinh chia sẻ ý tưởng trên một diễn đàn trực tuyến.|diễn đàn trực tuyến.
+Coal is a type of ___.|fossil fuel|fossil fare|fossil fabric|fossil fame|fossil fuel|Than đá là một loại nhiên liệu hóa thạch.|nhiên liệu hóa thạch.
+Reading provides a ___ for further learning.|strong foundation|strong fraction|strong fragment|strong fraud|strong foundation|Việc đọc sách tạo nền tảng vững chắc cho việc học lên cao.|nền tảng vững chắc.
+The ___ explained how the business started.|company founder|company fool|company firefighter|company fossil|company founder|Người sáng lập công ty giải thích cách doanh nghiệp bắt đầu.|người sáng lập công ty.
+Only a ___ of the students were absent.|small fraction|small framework|small foundation|small forum|small fraction|Chỉ một phần rất nhỏ học sinh vắng mặt.|một phần nhỏ/tỷ lệ nhỏ.
+A ___ is not a complete sentence.|sentence fragment|sentence founder|sentence fraud|sentence fare|sentence fragment|Một mảnh câu chưa phải là một câu hoàn chỉnh.|câu chưa hoàn chỉnh/mảnh câu.
+The teacher provided a ___ for the essay.|basic framework|basic fossil|basic forum|basic fraction|basic framework|Giáo viên cung cấp một khung sườn cơ bản cho bài luận.|khung sườn cơ bản.
+It is illegal to ___ or deceive customers.|commit fraud|commit fame|commit fabric|commit fare|commit fraud|Gian lận hoặc lừa dối khách hàng là hành vi bất hợp pháp.|phạm tội gian lận/lừa đảo (dùng commit fraud).
+Students should be able to ___ in class.|speak freely|speak frequent|speak furious|speak fond|speak freely|Học sinh nên có thể phát biểu thoải mái trong lớp.|nói chuyện/phát biểu tự do, thoải mái.
+The museum receives ___ from local schools.|frequent visits|frequent fossils|frequent fractions|frequent frameworks|frequent visits|Bảo tàng thường xuyên đón các chuyến tham quan từ trường học địa phương.|những chuyến thăm thường xuyên.
+It is important to ___.|fulfil a promise|fulfil a balloon|fulfil a basket|fulfil a blanket|fulfil a promise|Điều quan trọng là phải giữ lời hứa.|thực hiện/giữ trọn lời hứa.
+She is looking for a ___ after graduation.|full-time job|full-time fossil|full-time fraction|full-time framework|full-time job|Cô ấy đang tìm một công việc toàn thời gian sau khi tốt nghiệp.|công việc toàn thời gian.
+The two approaches are ___.|fundamentally different|fundamentally annual|fundamentally audio|fundamentally athletic|fundamentally different|Hai cách tiếp cận này khác nhau về bản chất.|khác nhau về căn bản/bản chất.
+The residents were ___ the noise.|furious about|furious alongside|furious annually|furious adequately|furious about|Cư dân vô cùng tức giận về tiếng ồn.|giận dữ về điều gì (furious about sth).
+The container can hold ___ of water.|five gallons|five genes|five gestures|five guidelines|five gallons|Thùng chứa có thể đựng được năm gallon nước.|năm gallon (đơn vị đo thể tích chất lỏng).
+Parents sometimes set limits on ___.|online gaming|online agriculture|online artwork|online accommodation|online gaming|Phụ huynh đôi khi đặt giới hạn cho việc chơi game trực tuyến.|chơi game trực tuyến.
+Education can promote ___.|gender equality|gender addiction|gender confusion|gender destruction|gender equality|Giáo dục có thể thúc đẩy bình đẳng giới.|bình đẳng giới.
+DNA contains ___ about living things.|genetic information|genetic accommodation|genetic bargain|genetic artwork|genetic information|ADN chứa thông tin di truyền về các sinh vật sống.|thông tin di truyền.
+The young musician seemed to ___ from an early age.|show genius|show gender|show goodness|show globalization|show genius|Nhạc sĩ trẻ dường như đã bộc lộ thiên tài từ khi còn nhỏ.|bộc lộ tài năng thiên bẩm/thiên tài.
+The teacher showed a ___ in students' progress.|genuine interest|genuine interval|genuine invasion|genuine installation|genuine interest|Giáo viên thể hiện sự quan tâm chân thành đến sự tiến bộ của học sinh.|sự quan tâm chân thành.
+The community expressed ___ about pollution.|genuine concern|genuine convenience|genuine consumption|genuine convention|genuine concern|Cộng đồng bày tỏ mối lo ngại thực sự về vấn đề ô nhiễm.|mối lo ngại chân thành/thực sự.
+He made a friendly ___ to welcome us.|gesture|gene|globe|gender|friendly gesture|Anh ấy đã có một cử chỉ thân thiện để chào đón chúng tôi.|cử chỉ thân thiện (make a gesture).
+The ___ has connected markets around the world.|globalization process|globalization basket|globalization blanket|globalization candle|globalization process|Quá trình toàn cầu hóa đã kết nối các thị trường trên khắp thế giới.|quá trình toàn cầu hóa.
+The news spread across ___.|the whole globe|the whole gene|the whole gesture|the whole gender|the whole globe|Tin tức lan truyền khắp toàn cầu.|khắp toàn cầu/cả thế giới.
+Studying abroad can be a ___.|golden opportunity|golden addiction|golden assumption|golden accuracy|golden opportunity|Du học có thể là một cơ hội vàng.|cơ hội vàng.
+For ___, please be careful!|goodness' sake|genius' sake|gender's sake|globe's sake|For goodness' sake|Trời ơi, làm ơn cẩn thận một chút!|trời đất ơi! (thán từ nhấn mạnh: For goodness' sake).
+The island is famous for its ___.|gorgeous scenery|gorgeous database|gorgeous deadline|gorgeous corridor|gorgeous scenery|Hòn đảo nổi tiếng với phong cảnh tuyệt đẹp.|phong cảnh tuyệt đẹp.
+She is studying ___ at college.|graphic design|graphic agriculture|graphic addiction|graphic accommodation|graphic design|Cô ấy đang theo học ngành thiết kế đồ họa ở trường cao đẳng/đại học.|thiết kế đồ họa.
+The film uses advanced ___.|computer graphics|computer goodness|computer gender|computer globe|computer graphics|Bộ phim sử dụng đồ họa máy tính tiên tiến.|đồ họa máy tính.
+Daily practice can ___ your pronunciation.|greatly improve|greatly delete|greatly disturb|greatly classify|greatly improve|Luyện tập hằng ngày có thể cải thiện đáng kể phát âm của bạn.|cải thiện đáng kể/rất nhiều.
+Carbon dioxide contributes to the ___.|greenhouse effect|greenhouse founder|greenhouse fraction|greenhouse corridor|greenhouse effect|Khí CO2 góp phần gây ra hiệu ứng nhà kính.|hiệu ứng nhà kính.
+All participants should ___ carefully.|follow guidelines|chase guidelines|chop guidelines|compose guidelines|follow guidelines|Tất cả người tham gia nên tuân thủ hướng dẫn một cách cẩn thận.|tuân theo các hướng dẫn/quy định.
+Pollution and deforestation can lead to ___.|habitat loss|habitat fame|habitat fare|habitat fabric|habitat loss|Ô nhiễm và nạn phá rừng có thể dẫn đến mất môi trường sống.|mất môi trường sống tự nhiên.
+The company moved into a new ___ downtown.|headquarters building|headquarters blanket|headquarters balloon|headquarters basket|headquarters building|Công ty đã chuyển đến tòa nhà trụ sở chính mới ở trung tâm thành phố.|tòa nhà trụ sở chính.
+Minor injuries often ___ with time and proper care.|heal naturally|heal annually|heal awkwardly|heal literally|heal naturally|Các vết thương nhẹ thường tự lành theo thời gian và khi được chăm sóc đúng cách.|tự lành một cách tự nhiên.
+The new hospital aims to improve ___ for local residents.|healthcare services|healthcare accents|healthcare arrows|healthcare blankets|healthcare services|Bệnh viện mới đặt mục tiêu nâng cao dịch vụ chăm sóc sức khỏe cho người dân địa phương.|dịch vụ chăm sóc sức khỏe.
+`.trim();
+
+    // Parse 300 questions
+    const QUESTIONS = RAW_DATA.split('\n').map((line, index) => {
+      const [q, a, b, c, d, col, vi, exp] = line.split('|');
+      return {
+        id: index + 1,
+        q,
+        answer: a,
+        rawOpts: [a, b, c, d],
+        col,
+        vi,
+        exp
+      };
+    });
+
+    const STORAGE_KEY = 'collocations_300_state_v1';
+    let currentTab = 0; // 0..5
+    let currentFilter = 'all';
+
+    // Deterministic seeded shuffle so A/B/C/D are evenly distributed on first load
+    function seededShuffle(arr, seed) {
+      const copy = [...arr];
+      let s = seed * 9301 + 49297;
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = s % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randomShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // State: { answers: { [id]: selectedText }, orders: { [id]: [opt1, opt2, opt3, opt4] } }
+    let state = { answers: {}, orders: {} };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.answers && saved.orders) {
+          state = saved;
+        }
+      } catch (e) {}
+      // Ensure every question has an option order
+      QUESTIONS.forEach(item => {
+        if (!state.orders[item.id]) {
+          state.orders[item.id] = seededShuffle(item.rawOpts, item.id * 17 + 3);
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatQuestionSentence(item, isAnswered) {
+      if (!isAnswered) {
+        return escapeHtml(item.q).replace('___', '<span class="blank-slot">______</span>');
+      }
+      const filled = item.q.replace('___', item.answer);
+      const safeFilled = escapeHtml(filled);
+      const safeCol = escapeHtml(item.col);
+      const regex = new RegExp(escapeRegExp(safeCol), 'i');
+      if (regex.test(safeFilled)) {
+        return safeFilled.replace(regex, match => `<mark class="colloc-hl">${match}</mark>`);
+      }
+      // Fallback: highlight answer directly
+      const ansRegex = new RegExp(escapeRegExp(escapeHtml(item.answer)), 'i');
+      return safeFilled.replace(ansRegex, match => `<mark class="colloc-hl">${match}</mark>`);
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tab-bar');
+      bar.innerHTML = '';
+      for (let t = 0; t < 6; t++) {
+        const start = t * 50 + 1;
+        const end = (t + 1) * 50;
+        let done = 0;
+        let correct = 0;
+        for (let id = start; id <= end; id++) {
+          if (state.answers[id] !== undefined) {
+            done++;
+            if (state.answers[id] === QUESTIONS[id - 1].answer) correct++;
+          }
+        }
+        const btn = document.createElement('button');
+        btn.className = `tab-btn px-2 py-1.5 rounded-lg border text-xs font-semibold transition flex flex-col items-center justify-center ${
+          t === currentTab
+            ? 'active'
+            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+        }`;
+        btn.onclick = () => switchTab(t);
+        btn.innerHTML = `
+          <span>Tab ${t + 1} (${start}–${end})</span>
+          <span class="text-[10px] font-normal ${t === currentTab ? 'text-blue-100' : 'text-slate-400'}">${done}/50 • Đúng ${correct}</span>
+        `;
+        bar.appendChild(btn);
+      }
+    }
+
+    function updateScores() {
+      let totalDone = 0, totalCorrect = 0;
+      let tabDone = 0, tabCorrect = 0;
+      const start = currentTab * 50 + 1;
+      const end = (currentTab + 1) * 50;
+
+      QUESTIONS.forEach(item => {
+        const ans = state.answers[item.id];
+        if (ans !== undefined) {
+          totalDone++;
+          const ok = ans === item.answer;
+          if (ok) totalCorrect++;
+          if (item.id >= start && item.id <= end) {
+            tabDone++;
+            if (ok) tabCorrect++;
+          }
+        }
+      });
+
+      document.getElementById('tab-score').textContent = tabCorrect;
+      document.getElementById('tab-done').textContent = tabDone;
+      document.getElementById('total-correct').textContent = totalCorrect;
+      document.getElementById('total-done').textContent = totalDone;
+      document.getElementById('tab-progress-bar').style.width = `${(tabDone / 50) * 100}%`;
+    }
+
+    function renderQuiz() {
+      const startIdx = currentTab * 50;
+      const endIdx = startIdx + 50;
+      const tabItems = QUESTIONS.slice(startIdx, endIdx);
+
+      document.querySelector('#tab-heading h2').textContent =
+        `TAB ${currentTab + 1} – COLLOCATIONS (${startIdx + 1}–${endIdx})`;
+      document.getElementById('bottom-tab-label').textContent = `Trang ${currentTab + 1} / 6`;
+      document.getElementById('prev-tab-btn').disabled = currentTab === 0;
+      document.getElementById('next-tab-btn').disabled = currentTab === 5;
+
+      const filtered = tabItems.filter(item => {
+        const chosen = state.answers[item.id];
+        if (currentFilter === 'unanswered') return chosen === undefined;
+        if (currentFilter === 'wrong') return chosen !== undefined && chosen !== item.answer;
+        return true;
+      });
+
+      const container = document.getElementById('quiz-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-500 text-sm">
+            <i class="fa-regular fa-circle-check text-2xl text-emerald-500 mb-2 block"></i>
+            Không có câu nào trong bộ lọc này ở Tab ${currentTab + 1}.
+          </div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = filtered.map(item => {
+        const chosen = state.answers[item.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === item.answer;
+        const opts = state.orders[item.id];
+
+        const optionsHtml = opts.map((opt, idx) => {
+          let cls = 'bg-white border-slate-200 text-slate-800';
+          let icon = '';
+          if (isAnswered) {
+            if (opt === item.answer) {
+              cls = 'opt-correct';
+              icon = '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto"></i>';
+            } else if (opt === chosen) {
+              cls = 'opt-wrong';
+              icon = '<i class="fa-solid fa-circle-xmark text-red-600 ml-auto"></i>';
+            } else {
+              cls = 'bg-slate-50 border-slate-200 text-slate-400 opt-dim';
+            }
+          }
+          return `
+            <button
+              type="button"
+              ${isAnswered ? 'disabled' : ''}
+              onclick="selectOption(${item.id}, ${idx})"
+              class="opt-btn w-full text-left px-3 py-2 rounded-lg border text-sm flex items-center gap-2.5 ${cls}"
+            >
+              <span class="w-6 h-6 shrink-0 rounded-md flex items-center justify-center text-xs font-bold ${
+                isAnswered && opt === item.answer
+                  ? 'bg-emerald-600 text-white'
+                  : isAnswered && opt === chosen
+                  ? 'bg-red-600 text-white'
+                  : 'bg-slate-100 text-slate-600'
+              }">${letters[idx]}</span>
+              <span class="leading-snug">${escapeHtml(opt)}</span>
+              ${icon}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = isAnswered ? `
+          <div class="mt-3 pt-2.5 border-t border-slate-100 fade-in space-y-1.5">
+            <p class="text-xs text-slate-500 italic flex items-start gap-1.5">
+              <i class="fa-solid fa-language text-slate-400 mt-0.5"></i>
+              <span>${escapeHtml(item.vi)}</span>
+            </p>
+            <div class="text-xs rounded-lg px-3 py-2 flex flex-wrap items-baseline gap-1.5 ${
+              isCorrect
+                ? 'bg-emerald-50/80 border border-emerald-200 text-emerald-950'
+                : 'bg-amber-50/90 border border-amber-200 text-amber-950'
+            }">
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-red-700'}">
+                ${isCorrect ? '✓ Chính xác!' : '✗ Đáp án đúng:'}
+              </span>
+              <span class="colloc-hl text-xs">${escapeHtml(item.col)}</span>
+              <span class="text-slate-700">→ ${escapeHtml(item.exp)}</span>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article id="q-card-${item.id}" class="bg-white rounded-xl border ${
+            isAnswered
+              ? (isCorrect ? 'border-emerald-200' : 'border-red-200')
+              : 'border-slate-200'
+          } p-4 shadow-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-md mt-0.5 ${
+                isAnswered
+                  ? (isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800')
+                  : 'bg-blue-50 text-blue-700'
+              }">${item.id}</span>
+              <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed">
+                ${formatQuestionSentence(item, isAnswered)}
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectOption(id, optIdx) {
+      if (state.answers[id] !== undefined) return;
+      const chosenText = state.orders[id][optIdx];
+      state.answers[id] = chosenText;
+      saveState();
+      updateScores();
+      renderTabs();
+
+      // Re-render only this card (or full list if filter hides it)
+      if (currentFilter !== 'all') {
+        renderQuiz();
+      } else {
+        const item = QUESTIONS[id - 1];
+        const card = document.getElementById(`q-card-${id}`);
+        if (card) {
+          const temp = document.createElement('div');
+          const oldFilter = currentFilter;
+          // Quick single-card refresh
+          renderQuiz();
+        }
+      }
+    }
+
+    function switchTab(tabIdx) {
+      if (tabIdx < 0 || tabIdx > 5) return;
+      currentTab = tabIdx;
+      renderTabs();
+      updateScores();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFilter(flt) {
+      currentFilter = flt;
+      document.querySelectorAll('.flt-btn').forEach(b => {
+        b.className = 'flt-btn px-2.5 py-1 rounded-md border font-medium bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+      });
+      const activeBtn = document.getElementById(`flt-${flt}`);
+      if (activeBtn) {
+        activeBtn.className = 'flt-btn px-2.5 py-1 rounded-md border font-medium bg-slate-800 text-white border-slate-800';
+      }
+      renderQuiz();
+    }
+
+    function revealCurrentTab() {
+      const start = currentTab * 50 + 1;
+      const end = (currentTab + 1) * 50;
+      for (let id = start; id <= end; id++) {
+        if (state.answers[id] === undefined) {
+          state.answers[id] = QUESTIONS[id - 1].answer;
+        }
+      }
+      saveState();
+      renderTabs();
+      updateScores();
+      renderQuiz();
+    }
+
+    function resetCurrentTab() {
+      const start = currentTab * 50 + 1;
+      const end = (currentTab + 1) * 50;
+      for (let id = start; id <= end; id++) {
+        delete state.answers[id];
+        state.orders[id] = randomShuffle(QUESTIONS[id - 1].rawOpts);
+      }
+      saveState();
+      renderTabs();
+      updateScores();
+      renderQuiz();
+    }
+
+    // Init
+    loadState();
+    renderTabs();
+    updateScores();
+    renderQuiz();
+  </script>
+</body>
+</html>
